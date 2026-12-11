@@ -1,0 +1,223 @@
+import { useLayoutEffect, useRef } from 'react'
+import { Link } from 'react-router'
+import { canvasArrangement, canvasPreviews, getProjectActionLabel, type CanvasPreview } from '../../data/home-canvas'
+
+const STORAGE_KEY = 'portfolio-canvas-position-v2'
+const COLUMNS = 4
+const ROWS = 8
+const modulo = (value: number, period: number) => ((value % period) + period) % period
+
+export function InfiniteCanvas({ onPreview }: { onPreview: (preview: CanvasPreview) => void }) {
+  const surface = useRef<HTMLElement>(null)
+  const dragged = useRef(false)
+
+  useLayoutEffect(() => {
+    const root = surface.current!
+    const tiles = Array.from(root.querySelectorAll<HTMLElement>('.canvas-card'))
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let width = 0, height = 0, tileWidth = 0, tileHeight = 0
+    let x = 0, y = 0, targetX = 0, targetY = 0
+    let frame = 0, saveTimer = 0, lastFrame = 0
+    let velocityX = 0, velocityY = 0
+    let pointer: { id: number; startX: number; startY: number; x: number; y: number; time: number } | null = null
+    let position = { x: 48 / 512, y: 120 / 410 }
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? 'null')
+      if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) position = saved
+    } catch { /* Private browsing may disable storage. */ }
+
+    function save() {
+      if (!tileWidth) return
+      try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ x: x / tileWidth, y: y / tileHeight })) } catch { /* Optional persistence. */ }
+    }
+
+    function draw() {
+      // One DOM node per cover. Wrapping coordinates recycles nodes without
+      // cloning links or growing the page as the visitor explores it.
+      tiles.forEach((tile, index) => {
+        const left = modulo((index % COLUMNS) * tileWidth - x + tileWidth, COLUMNS * tileWidth) - tileWidth
+        const top = modulo(Math.floor(index / COLUMNS) * tileHeight - y + tileHeight, ROWS * tileHeight) - tileHeight
+        tile.style.transform = `translate3d(${left}px, ${top}px, 0)`
+        const visible = left < width && left + tileWidth > 0 && top < height && top + tileHeight > 0
+        tile.style.visibility = visible ? 'visible' : 'hidden'
+        tile.tabIndex = visible ? 0 : -1
+        const nearby = left < width + tileWidth && left + tileWidth > -tileWidth && top < height + tileHeight && top + tileHeight > -tileHeight
+        const img = tile.querySelector('img')!
+        if (nearby && !img.getAttribute('src')) {
+          img.sizes = `${Math.ceil(tileWidth)}px`
+          img.srcset = img.dataset.srcset!
+          img.src = img.dataset.src!
+        }
+      })
+    }
+
+    function animate(time: number) {
+      const elapsed = Math.min(32, lastFrame ? time - lastFrame : 16.67)
+      lastFrame = time
+      if (!pointer && !reducedMotion.matches) {
+        targetX += velocityX * elapsed
+        targetY += velocityY * elapsed
+        const friction = Math.pow(0.9, elapsed / 16.67)
+        velocityX *= friction
+        velocityY *= friction
+      }
+      const easing = reducedMotion.matches || pointer ? 1 : 1 - Math.pow(0.76, elapsed / 16.67)
+      x += (targetX - x) * easing
+      y += (targetY - y) * easing
+      // Rebase both the current and target coordinates together: no visible reset.
+      const wrapX = Math.floor(x / (COLUMNS * tileWidth)) * COLUMNS * tileWidth
+      const wrapY = Math.floor(y / (ROWS * tileHeight)) * ROWS * tileHeight
+      x -= wrapX; targetX -= wrapX
+      y -= wrapY; targetY -= wrapY
+      draw()
+      if (Math.abs(targetX - x) + Math.abs(targetY - y) > 0.1 || Math.abs(velocityX) + Math.abs(velocityY) > 0.01) {
+        frame = requestAnimationFrame(animate)
+      } else {
+        x = targetX; y = targetY
+        velocityX = velocityY = 0
+        frame = 0; lastFrame = 0
+        draw()
+        save()
+      }
+    }
+
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(animate)
+    }
+
+    function resize() {
+      if (tileWidth) position = { x: x / tileWidth, y: y / tileHeight }
+      width = root.clientWidth; height = root.clientHeight
+      tileWidth = Math.max(360, width * 512 / 1440)
+      tileHeight = tileWidth * 410 / 512
+      x = targetX = position.x * tileWidth
+      y = targetY = position.y * tileHeight
+      velocityX = velocityY = 0
+      root.style.setProperty('--tile-width', `${tileWidth}px`)
+      root.style.setProperty('--tile-height', `${tileHeight}px`)
+      draw()
+    }
+
+    function wheel(event: WheelEvent) {
+      if (event.ctrlKey) return // Preserve browser pinch-to-zoom.
+      event.preventDefault()
+      velocityX = velocityY = 0
+      const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height : 1
+      targetX += (event.shiftKey && !event.deltaX ? event.deltaY : event.deltaX) * unit
+      targetY += (event.shiftKey && !event.deltaX ? 0 : event.deltaY) * unit
+      schedule()
+      clearTimeout(saveTimer)
+      saveTimer = window.setTimeout(save, 200)
+    }
+
+    function down(event: PointerEvent) {
+      if (!event.isPrimary || event.button !== 0) return
+      velocityX = velocityY = 0
+      targetX = x; targetY = y
+      dragged.current = false
+      pointer = { id: event.pointerId, startX: event.clientX, startY: event.clientY, x: event.clientX, y: event.clientY, time: event.timeStamp }
+    }
+
+    function move(event: PointerEvent) {
+      if (!pointer || event.pointerId !== pointer.id) return
+      if (!dragged.current && Math.hypot(event.clientX - pointer.startX, event.clientY - pointer.startY) < 7) return
+      if (!dragged.current) {
+        root.setPointerCapture(event.pointerId)
+        root.focus({ preventScroll: true })
+        root.dataset.dragging = 'true'
+        dragged.current = true
+      }
+      const dx = pointer.x - event.clientX, dy = pointer.y - event.clientY
+      const dt = Math.max(8, event.timeStamp - pointer.time)
+      targetX += dx; targetY += dy
+      velocityX = Math.max(-2.5, Math.min(2.5, dx / dt))
+      velocityY = Math.max(-2.5, Math.min(2.5, dy / dt))
+      pointer = { ...pointer, x: event.clientX, y: event.clientY, time: event.timeStamp }
+      schedule()
+    }
+
+    function up(event: PointerEvent) {
+      if (!pointer || event.pointerId !== pointer.id) return
+      if (event.type === 'pointercancel' || event.timeStamp - pointer.time > 80 || reducedMotion.matches) velocityX = velocityY = 0
+      pointer = null
+      root.dataset.dragging = 'false'
+      if (root.hasPointerCapture(event.pointerId)) root.releasePointerCapture(event.pointerId)
+      if (dragged.current) schedule()
+      save()
+    }
+
+    function key(event: KeyboardEvent) {
+      if (event.altKey || event.metaKey || event.ctrlKey) return
+      const steps: Record<string, [number, number]> = {
+        ArrowLeft: [-tileWidth * 0.65, 0], ArrowRight: [tileWidth * 0.65, 0],
+        ArrowUp: [0, -tileHeight * 0.65], ArrowDown: [0, tileHeight * 0.65],
+        PageUp: [0, -height * 0.8], PageDown: [0, height * 0.8],
+      }
+      if (!steps[event.key] && event.key !== 'Home') return
+      event.preventDefault()
+      root.focus({ preventScroll: true })
+      velocityX = velocityY = 0
+      if (event.key === 'Home') {
+        targetX = 48 / 512 * tileWidth; targetY = 120 / 410 * tileHeight
+      } else {
+        targetX += steps[event.key][0]; targetY += steps[event.key][1]
+      }
+      schedule()
+    }
+
+    const observer = new ResizeObserver(resize)
+    observer.observe(root)
+    document.body.classList.add('has-infinite-canvas')
+    resize()
+    root.addEventListener('wheel', wheel, { passive: false })
+    root.addEventListener('pointerdown', down)
+    root.addEventListener('pointermove', move)
+    root.addEventListener('pointerup', up)
+    root.addEventListener('pointercancel', up)
+    root.addEventListener('keydown', key)
+    window.addEventListener('pagehide', save)
+    return () => {
+      save()
+      cancelAnimationFrame(frame)
+      clearTimeout(saveTimer)
+      observer.disconnect()
+      document.body.classList.remove('has-infinite-canvas')
+      root.removeEventListener('wheel', wheel)
+      root.removeEventListener('pointerdown', down)
+      root.removeEventListener('pointermove', move)
+      root.removeEventListener('pointerup', up)
+      root.removeEventListener('pointercancel', up)
+      root.removeEventListener('keydown', key)
+      window.removeEventListener('pagehide', save)
+    }
+  }, [])
+
+  return <main
+    ref={surface} id="main-content" className="infinite-canvas" tabIndex={0}
+    aria-label="Поле проектов" aria-describedby="canvas-instructions"
+    onDragStart={event => event.preventDefault()}
+    onClickCapture={event => {
+      if (dragged.current && event.detail !== 0) { event.preventDefault(); event.stopPropagation() }
+    }}
+  >
+    <p id="canvas-instructions" className="visually-hidden">Перемещайте поле в любом направлении: колёсиком, трекпадом, перетаскиванием или стрелками клавиатуры. Кнопка «Все проекты» открывает полный список работ.</p>
+    {canvasArrangement.map(index => {
+      const preview = canvasPreviews[index]
+      const { project } = preview
+      const contents = <>
+        <img data-src={preview.src} data-srcset={preview.srcSet} width={692} height={555} alt="" draggable={false} decoding="async" />
+        <span className="canvas-card-overlay">
+          <span className="canvas-card-title">{project.title}</span>
+          <span className="canvas-card-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</span>
+          <span className="canvas-card-action">{getProjectActionLabel(project)} →</span>
+        </span>
+      </>
+      const props = { className: 'canvas-card', 'aria-label': project.title, 'data-preview': preview.id }
+      return project.href?.startsWith('/')
+        ? <Link {...props} key={preview.id} to={project.href} state={{ fromCanvas: true }}>{contents}</Link>
+        : project.href
+          ? <a {...props} key={preview.id} href={project.href} target="_blank" rel="noopener noreferrer">{contents}</a>
+          : <button {...props} key={preview.id} type="button" onClick={() => onPreview(preview)}>{contents}</button>
+    })}
+  </main>
+}

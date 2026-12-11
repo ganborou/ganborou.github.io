@@ -1,19 +1,18 @@
-import { SiteFooter } from '../components/SiteFooter'
-import { HomeHeader } from '../components/HomeHeader'
-import { HeroSection } from '../sections/home/HeroSection'
-import { AboutSection } from '../sections/home/AboutSection'
-import { WorkNavigation } from '../sections/home/WorkNavigation'
-import { ApproachSection } from '../sections/home/ApproachSection'
+import { useState } from 'react'
+import { InfiniteCanvas } from '../sections/home/InfiniteCanvas'
+import { ProfileSidebar } from '../sections/home/ProfileSidebar'
+import { ProjectBrowser, type ProjectBrowserView } from '../sections/home/ProjectBrowser'
+import '../styles/home-canvas.css'
 
 export function HomePage() {
-  return <>
-    <HomeHeader />
-    <main id="main-content" tabIndex={-1}>
-      <HeroSection />
-      <AboutSection />
-      <WorkNavigation />
-      <ApproachSection />
-    </main>
-    <SiteFooter />
-  </>
+  const [view, setView] = useState<ProjectBrowserView>(null)
+  return <div className="canvas-home">
+    <InfiniteCanvas onPreview={setView} />
+    <ProfileSidebar />
+    <div className="canvas-toolbar">
+      <span className="canvas-hint" aria-hidden="true">Двигайтесь в любом направлении ↔ ↕</span>
+      <button type="button" className="canvas-catalog-button" onClick={() => setView('catalog')}>Все проекты <span aria-hidden="true">↗</span></button>
+    </div>
+    <ProjectBrowser view={view} onChange={setView} />
+  </div>
 }

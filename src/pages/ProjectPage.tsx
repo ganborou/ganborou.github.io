@@ -1,4 +1,4 @@
-import { Link, useParams } from 'react-router'
+import { Link, useLocation, useParams } from 'react-router'
 import { PageHeader, OptionalLink } from '../components/Links'
 import { projects } from '../data/projects'
 import { profile } from '../data/profile'
@@ -9,12 +9,14 @@ import { OnboardingGallery } from '../components/OnboardingGallery'
 
 export function ProjectPage() {
   const { slug } = useParams()
+  const location = useLocation()
   const project = projects.find((item) => item.slug === slug)
   if (!project) return <NotFoundPage />
   const categoryPath = `/work/${project.category}`
+  const fromCanvas = location.state?.fromCanvas === true
 
   return <>
-    <PageHeader backTo={categoryPath} />
+    <PageHeader backTo={fromCanvas ? '/' : categoryPath} />
     <main id="main-content" tabIndex={-1} className={`case-page case-page--${project.slug}`}>
       <div className="case-header page-container">
         <h1 className="statement case-title">{project.displayTitle ?? project.title}</h1>
@@ -46,7 +48,7 @@ export function ProjectPage() {
         </div>)}
       </div>}
       <div className="page-container case-return">
-        <Link className="text-link" to={categoryPath}>{project.category === 'product' ? '← Все продуктовые кейсы' : project.category === 'animation' ? '← Вся анимация' : project.category === 'merch' ? '← Весь мерч' : project.category === 'posters' ? '← Все постеры' : project.category === 'special-projects' ? '← Все спецпроекты' : '← Все сайты'}</Link>
+        <Link className="text-link" to={fromCanvas ? '/' : categoryPath}>{fromCanvas ? '← Все проекты' : project.category === 'product' ? '← Все продуктовые кейсы' : project.category === 'animation' ? '← Вся анимация' : project.category === 'merch' ? '← Весь мерч' : project.category === 'posters' ? '← Все постеры' : project.category === 'special-projects' ? '← Все спецпроекты' : '← Все сайты'}</Link>
         <OptionalLink href={profile.contact}>Написать мне →</OptionalLink>
       </div>
     </main>
