@@ -2,10 +2,10 @@ import { expect, test } from '@playwright/test'
 
 test('poster collection opens from its card, displays all artwork and returns to posters', async ({ page }, testInfo) => {
   await page.goto('/work/posters')
-  await page.getByRole('link', { name: /Эксперименты с.*типографикой/ }).click()
+  await page.getByRole('link', { name: /Коллекция постеров/ }).click()
   await expect(page).toHaveURL(/\/projects\/poster-experiments$/)
   await page.reload()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Коллекция постеров')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Коллекция постеров ’24–25')
   const images = page.locator('.case-gallery img')
   await expect(images).toHaveCount(9)
   await expect(page.locator('.case-gallery')).toHaveCSS('background-color', 'rgb(188, 189, 198)')
@@ -33,7 +33,7 @@ test('poster collection opens from its card, displays all artwork and returns to
   await page.screenshot({ path: testInfo.outputPath('poster-collection.png'), fullPage: true, scale: 'css' })
   await page.getByRole('link', { name: '← Все постеры' }).click()
   await expect(page).toHaveURL(/\/work\/posters$/)
-  await page.getByRole('link', { name: /Эксперименты с.*типографикой/ }).click()
+  await page.getByRole('link', { name: /Коллекция постеров/ }).click()
   await page.getByRole('link', { name: '← Назад', exact: true }).click()
   await expect(page).toHaveURL(/\/work\/posters$/)
 })

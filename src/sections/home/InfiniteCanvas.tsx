@@ -1,3 +1,4 @@
+import { CaseVideo } from '../../components/CaseVideo'
 import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router'
 import { keepShortWords } from '../../utils/typography'
@@ -250,6 +251,9 @@ export function InfiniteCanvas({ onPreview }: { onPreview: (preview: CanvasPrevi
             video.dataset.playing = 'true'
           }}
         />}
+        {preview.vimeo && <div className="canvas-card-vimeo" aria-hidden="true">
+          <CaseVideo src={preview.vimeo} title={`${project.title} — видеообложка`} width={1260} height={720} preview />
+        </div>}
         <span className="canvas-card-overlay">
           <span className="canvas-card-title">{keepShortWords(project.title)}</span>
           <span className="canvas-card-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</span>

@@ -1,3 +1,4 @@
+import { CaseVideo } from '../components/CaseVideo'
 import { Link, useLocation, useParams } from 'react-router'
 import { PageHeader, OptionalLink } from '../components/Links'
 import { projects } from '../data/projects'
@@ -19,26 +20,19 @@ export function ProjectPage() {
   return <div className="case-shell">
     <PageHeader backTo={fromCanvas ? '/' : categoryPath} />
     <main id="main-content" tabIndex={-1} className={`case-page case-page--${project.slug}`}>
-      <div className="case-header page-container">
-        <h1 className="statement case-title">{project.displayTitle ?? project.title}</h1>
+      <div className={`case-header page-container${project.studio ? ' case-header--credited' : ''}`}>
+        {project.studio ? <div className="case-heading">
+          <h1 className="statement case-title">{project.displayTitle ?? project.title}</h1>
+          <p className="case-credit">Совместно с {project.studio}</p>
+        </div> : <h1 className="statement case-title">{project.displayTitle ?? project.title}</h1>}
         {project.summary && <p className="case-summary">{project.summary}</p>}
         {project.year && <p className="case-year">{project.year}</p>}
         {project.externalUrl && <a href={project.externalUrl} target="_blank" rel="noopener noreferrer" className="text-link resume-link case-external">{project.externalLabel ?? 'Смотреть сайт →'}</a>}
       </div>
       {project.category === 'editorial' ? <EditorialGallery images={project.images} /> : project.slug === 'onboarding' ? <OnboardingGallery /> : project.slug === 'charmer' ? <CharmerGallery /> : <div className="case-gallery" aria-label="Материалы проекта">
-        {project.images.map((image, index) => image.videoUrl ? <iframe
-          key={image.src}
-          className="case-video"
-          style={{ aspectRatio: `${image.width} / ${image.height}` }}
-          title={image.alt || `${project.title} — видео`}
-          src={image.videoUrl}
-          sandbox={image.videoSandbox}
-          width={image.width}
-          height={image.height}
-          loading="lazy"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-          allowFullScreen
+        {project.images.map((image, index) => image.videoUrl ? <CaseVideo
+          key={image.src} src={image.videoUrl} title={image.alt || `${project.title} — видео`}
+          width={image.width} height={image.height} sandbox={image.videoSandbox} priority={index === 0}
         /> : <div key={image.src} className="case-image">
           <PortfolioImage
             src={image.src} alt={image.alt} width={image.width} height={image.height}

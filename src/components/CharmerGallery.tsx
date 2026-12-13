@@ -1,3 +1,4 @@
+import { CaseVideo } from './CaseVideo'
 import { PortfolioImage } from './PortfolioImage'
 
 const media = '/media/projects/charmer/'
@@ -5,15 +6,11 @@ const media = '/media/projects/charmer/'
 export function CharmerGallery() {
   return <div className="case-gallery charmer-gallery" aria-label="Материалы проекта">
     <div className="charmer-video-panel">
-      <iframe
-        className="case-video"
+      <CaseVideo
         title="Dark side of Charmer — анимация типографики"
         src="https://player.vimeo.com/video/892542250?h=6741ca7bef&autoplay=1&loop=1&muted=1"
-        width="1280" height="640"
-        allow="autoplay; picture-in-picture; fullscreen"
-        allowFullScreen
+        width={1280} height={640} priority
         sandbox="allow-same-origin allow-scripts allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox"
-        referrerPolicy="strict-origin-when-cross-origin"
       />
     </div>
     <div className="charmer-logos">

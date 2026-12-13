@@ -2,13 +2,13 @@ import { expect, test } from '@playwright/test'
 
 test('Charmer opens from merch with Vimeo, original artwork and return navigation', async ({ page }, testInfo) => {
   await page.goto('/work/merch')
-  await page.getByRole('link', { name: /Dark side of Charmer/ }).click()
+  await page.getByRole('link', { name: /Мерч Charmer/ }).click()
   await expect(page).toHaveURL(/\/projects\/charmer$/)
   await page.reload()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Иллюстрация и анимация для студии Charmer')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Мерч Charmer')
   await expect(page.locator('.case-year')).toHaveText('2023')
   const video = page.locator('.charmer-video-panel iframe')
-  await expect(video).toHaveAttribute('src', 'https://player.vimeo.com/video/892542250?h=6741ca7bef&autoplay=1&loop=1&muted=1')
+  await expect(video).toHaveAttribute('src', /video\/892542250\?h=6741ca7bef&/)
   await expect(video).toHaveAttribute('allowfullscreen', '')
   await expect(video).toHaveAttribute('sandbox', 'allow-same-origin allow-scripts allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox')
   const videoBox = (await video.boundingBox())!
@@ -47,7 +47,7 @@ test('Charmer opens from merch with Vimeo, original artwork and return navigatio
   await page.screenshot({ path: testInfo.outputPath('charmer.png'), fullPage: true, scale: 'css' })
   await page.getByRole('link', { name: '← Весь мерч' }).click()
   await expect(page).toHaveURL(/\/work\/merch$/)
-  await page.getByRole('link', { name: /Dark side of Charmer/ }).click()
+  await page.getByRole('link', { name: /Мерч Charmer/ }).click()
   await page.getByRole('link', { name: '← Назад', exact: true }).click()
   await expect(page).toHaveURL(/\/work\/merch$/)
 })

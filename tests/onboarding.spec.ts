@@ -4,10 +4,10 @@ test('onboarding case opens from product and preserves the numbered presentation
   const videoRequests: string[] = []
   page.on('request', (request) => { if (request.url().endsWith('.mp4')) videoRequests.push(request.url()) })
   await page.goto('/work/product')
-  await page.getByRole('link', { name: /Геймифицированные онбординги/ }).click()
+  await page.getByRole('link', { name: /Игровые онбординги/ }).click()
   await expect(page).toHaveURL(/\/projects\/onboarding$/)
   await page.reload()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Разработка игровых онбордингов')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Игровые онбординги')
   await expect(page.locator('.case-year')).toHaveText('2025')
   expect(videoRequests).toEqual([])
   const gallery = page.locator('.onboarding-gallery')
@@ -62,7 +62,7 @@ test('onboarding case opens from product and preserves the numbered presentation
   }
   await page.getByRole('link', { name: '← Все продуктовые кейсы' }).click()
   await expect(page).toHaveURL(/\/work\/product$/)
-  await page.getByRole('link', { name: /Геймифицированные онбординги/ }).click()
+  await page.getByRole('link', { name: /Игровые онбординги/ }).click()
   await page.getByRole('link', { name: '← Назад', exact: true }).click()
   await expect(page).toHaveURL(/\/work\/product$/)
 })

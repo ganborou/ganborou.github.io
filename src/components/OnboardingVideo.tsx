@@ -19,11 +19,20 @@ export function OnboardingVideo({ src, poster, title }: { src: string; poster: s
         // The play button remains available when autoplay is blocked.
       })
     }, { threshold: 0.1 })
+    const preloadObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting && !video.getAttribute('src')) {
+        video.src = src
+        video.load()
+        preloadObserver.disconnect()
+      }
+    }, { rootMargin: '600px 0px' })
+    preloadObserver.observe(video)
     const onMotionChange = () => { if (reducedMotion.matches) video.pause() }
     observer.observe(video)
     reducedMotion.addEventListener('change', onMotionChange)
     return () => {
       observer.disconnect()
+      preloadObserver.disconnect()
       reducedMotion.removeEventListener('change', onMotionChange)
       video.pause()
     }
@@ -38,7 +47,7 @@ export function OnboardingVideo({ src, poster, title }: { src: string; poster: s
 
   return <>
     <video
-      ref={ref} poster={poster} aria-label={title} muted loop playsInline preload="none"
+      ref={ref} poster={poster} aria-label={title} muted loop playsInline preload="auto"
       onPlay={() => setPaused(false)} onPause={() => setPaused(true)}
     />
     <button

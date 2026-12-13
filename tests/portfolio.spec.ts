@@ -26,10 +26,10 @@ test('home, contacts and all six directions are available', async ({ page }) => 
 
 test('case route works directly, on refresh and with parent navigation', async ({ page }) => {
   await page.goto('/work/websites')
-  await page.getByRole('link', { name: 'Водно-развлекательный комплекс Волна' }).click()
+  await page.getByRole('link', { name: 'Водный комплекс VOLNA' }).click()
   await expect(page).toHaveURL(/\/projects\/volna$/)
   await page.reload()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Водно-развлекательный комплекс Волна')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Водный комплекс VOLNA')
   await expect(page.locator('.case-gallery img').first()).toBeVisible()
   await page.getByRole('link', { name: '← Назад', exact: true }).click()
   await expect(page).toHaveURL(/\/work\/websites$/)

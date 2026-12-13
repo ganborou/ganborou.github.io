@@ -5,13 +5,14 @@ test('cultural marathon opens from its card, embeds video second and returns to 
   await page.getByRole('link', { name: /Культурный марафон/ }).click()
   await expect(page).toHaveURL(/\/projects\/cultural-marathon$/)
   await page.reload()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Яндекс культурный марафон')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Культурный марафон')
   await expect(page.getByRole('link', { name: 'Смотреть спецпроект →' })).toHaveAttribute('href', 'https://education.yandex.ru/culture')
   const blocks = page.locator('.case-gallery > *')
+  await blocks.nth(1).scrollIntoViewIfNeeded()
   await expect(blocks).toHaveCount(9)
-  await expect(blocks.nth(1)).toHaveAttribute('src', 'https://player.vimeo.com/video/1009117995?badge=0&autopause=0&autoplay=1&loop=1')
-  await expect(blocks.nth(1)).toHaveAttribute('title', 'Яндекс культурный марафон — видео')
-  await expect(blocks.nth(1)).toHaveAttribute('sandbox', /allow-scripts/)
+  await expect(blocks.nth(1).locator('iframe')).toHaveAttribute('src', /video\/1009117995\?/)
+  await expect(blocks.nth(1).locator('iframe')).toHaveAttribute('title', 'Аниматик главного экрана Культурного марафона')
+  await expect(blocks.nth(1).locator('iframe')).toHaveAttribute('sandbox', /allow-scripts/)
   for (const image of await page.locator('.case-gallery img').all()) {
     await image.scrollIntoViewIfNeeded()
     expect(await image.evaluate(async (element) => {

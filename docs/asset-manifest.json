@@ -1037,5 +1037,11 @@
     "originalPublicPath": "/media/projects/party-posters/addition-17.png",
     "sourcePath": "design-assets/media/projects/party-posters/addition-17.png",
     "publicPath": "/media/projects/party-posters/addition-17.webp"
+  },
+  {
+    "originalPublicPath": "/media/projects/cultural-marathon/laptop-workspace.png",
+    "sourcePath": "design-assets/media/projects/cultural-marathon/laptop-workspace.png",
+    "publicPath": "/media/projects/cultural-marathon/laptop-workspace.webp",
+    "lossless": true
   }
 ]

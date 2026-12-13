@@ -1168,5 +1168,11 @@
     "srcSet": "/media/projects/party-posters/addition-17-480.webp?v=afad576025 480w, /media/projects/party-posters/addition-17-960.webp?v=afad576025 960w, /media/projects/party-posters/addition-17-1440.webp?v=afad576025 1440w",
     "width": 1440,
     "height": 758
+  },
+  "/media/projects/cultural-marathon/laptop-workspace.png": {
+    "src": "/media/projects/cultural-marathon/laptop-workspace-1672.webp",
+    "srcSet": "/media/projects/cultural-marathon/laptop-workspace-480.webp 480w, /media/projects/cultural-marathon/laptop-workspace-960.webp 960w, /media/projects/cultural-marathon/laptop-workspace-1440.webp 1440w, /media/projects/cultural-marathon/laptop-workspace-1672.webp 1672w",
+    "width": 1672,
+    "height": 941
   }
 }

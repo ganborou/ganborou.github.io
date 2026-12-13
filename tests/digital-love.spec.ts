@@ -5,14 +5,15 @@ test('digital love opens from animation with all five videos in design order', a
   await page.getByRole('link', { name: /Визуальное исследование/ }).click()
   await expect(page).toHaveURL(/\/projects\/digital-love$/)
   await page.reload()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Визуальное исследование: любовь в эру диджитал')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Визуальное исследование: любовь')
   const blocks = page.locator('.case-gallery > *')
   await expect(blocks).toHaveCount(15)
   const videos = [[0, '1157839579'], [4, '1157840679'], [7, '1157840754'], [10, '1157840912'], [13, '1158176632']] as const
   for (const [index, id] of videos) {
     const video = blocks.nth(index)
-    await expect(video).toHaveAttribute('src', `https://player.vimeo.com/video/${id}?badge=0&autopause=0&player_id=0&app_id=58479&autoplay=1&muted=1&loop=1`)
-    await expect(video).toHaveAttribute('sandbox', 'allow-same-origin allow-scripts allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox')
+    await video.scrollIntoViewIfNeeded()
+    await expect(video.locator('iframe')).toHaveAttribute('src', new RegExp(`/video/${id}\\?`))
+    await expect(video.locator('iframe')).toHaveAttribute('sandbox', 'allow-same-origin allow-scripts allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox')
     const box = await video.boundingBox()
     expect(box!.width / box!.height).toBeCloseTo(16 / 9, 2)
   }

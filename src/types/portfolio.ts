@@ -30,6 +30,7 @@ export interface Project {
   title: string
   displayTitle?: string
   year?: string
+  studio?: string
   summary?: string
   externalUrl?: string
   externalLabel?: string
