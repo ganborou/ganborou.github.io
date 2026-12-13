@@ -27,7 +27,7 @@ export const canvasProjects: CanvasProject[] = [
   { id: 'party-posters', title: 'Постеры, афиши, обложки релизов', tags: ['Постеры', 'Вектор'], destination: 'internal', href: '/projects/party-posters' },
   { id: 'lovemachine', title: 'Мерч вечеринки Lovemachine', tags: ['Мерч', 'Иллюстрация'], destination: 'internal', href: '/projects/lovemachine' },
   { id: 'digital-love', title: 'Визуальное исследование: любовь', tags: ['Анимация', 'Арт'], destination: 'internal', href: '/projects/digital-love' },
-  { id: 'ghost-in-the-shell', title: 'Фото-эдиториал Ghost In The Shell', tags: ['Арт-дирекшен', 'Стайлинг', 'Продюсирование съёмки'], destination: 'editorial' },
+  { id: 'ghost-in-the-shell', title: 'Фото-эдиториал Ghost In The Shell', tags: ['Арт-дирекшен', 'Стайлинг', 'Продюсирование съёмки'], destination: 'editorial', href: '/projects/ghost-in-the-shell' },
   { id: 'reality', title: 'Визуальное исследование: реальность', tags: ['Постеры', 'Вектор'], destination: 'external', href: 'https://www.behance.net/gallery/240928091/Reality-Check-Sticker-Set' },
   { id: 'animated-announcement', title: 'Анонс вечеринки Луч', tags: ['Анимация', 'After Effects'], destination: 'external', href: 'https://www.instagram.com/reel/DYZ5RhaMLog/' },
   { id: 'avito-finance', title: 'Авито Финансы', tags: ['Сайт'], destination: 'external', href: 'https://www.behance.net/gallery/251155559/Avito-Finance-Website' },
@@ -35,9 +35,9 @@ export const canvasProjects: CanvasProject[] = [
   { id: 'mental-health', title: 'Серия постеров о ментальном здоровье', tags: ['Постер', 'Вектор'], destination: 'external', href: 'https://www.behance.net/gallery/240953149/Mental-Health-Posters-Set' },
   { id: 'club-zine', title: 'Зин о Клубе', tags: ['Вёрстка', 'Графический дизайн'], destination: 'external', href: 'https://www.behance.net/gallery/240928263/KLUB-Zine' },
   { id: 'nagori', title: 'Фильм Нагори', tags: ['Раскадровка', 'Съёмка', 'Сценарий'], destination: 'external', href: 'https://www.youtube.com/watch?v=59QVXaMZY0s' },
-  { id: 'industrial', title: 'Эдиториал Индастриал', tags: ['Продюсирование', 'Арт-дирекшен', 'Стайлинг'], destination: 'editorial' },
+  { id: 'industrial', title: 'Фото-эдиториал Индастриал', tags: ['Продюсирование', 'Арт-дирекшен', 'Стайлинг'], destination: 'editorial', href: '/projects/industrial' },
   { id: 'cyber-renaissance', title: 'Визуальное исследование: кибер-ренессанс', tags: ['Постер', 'Вектор'], destination: 'external', href: 'https://www.behance.net/gallery/240954361/Cyber-Reality-Renaissance-Posters' },
-  { id: 'concrete', title: 'Эдиториал Бетон', tags: ['Продюсирование', 'Арт-дирекшен', 'Стайлинг'], destination: 'editorial' },
+  { id: 'concrete', title: 'Фото-эдиториал Бетон', tags: ['Продюсирование', 'Арт-дирекшен', 'Стайлинг'], destination: 'editorial', href: '/projects/concrete' },
   { id: 'new-year-cards', title: 'Новогодние открытки', tags: ['Иллюстрация', 'Вектор'], destination: 'external', href: 'https://www.behance.net/gallery/159916631/Christmas-Cards-Set' },
   { id: 'onboarding', title: 'Игровые онбординги', tags: ['Продукт', 'Проектирование', 'AB-тесты'], destination: 'internal', href: '/projects/onboarding' },
 ]
@@ -55,8 +55,8 @@ const projectIds = [
 export const canvasPreviews = projectIds.map((projectId, index) => ({
   id: `preview-${String(index + 1).padStart(2, '0')}`,
   project: canvasProjects.find(project => project.id === projectId)!,
-  src: `/media/home-canvas/preview-${String(index + 1).padStart(2, '0')}-692.webp`,
-  srcSet: [480, 692].map(width => `/media/home-canvas/preview-${String(index + 1).padStart(2, '0')}-${width}.webp ${width}w`).join(', '),
+  src: `/media/home-canvas/preview-${String(index + 1).padStart(2, '0')}-hq-960.webp`,
+  srcSet: [480, 960, 1440, 2076].map(width => `/media/home-canvas/preview-${String(index + 1).padStart(2, '0')}-hq-${width}.webp ${width}w`).join(', '),
 }))
 
 export type CanvasPreview = (typeof canvasPreviews)[number]

@@ -8,7 +8,7 @@ export function SiteFooter() {
       <div className="footer-socials">
         {profile.socials.map(({ label, href }) => <OptionalLink key={label} href={href}>{label}</OptionalLink>)}
       </div>
-      <ResumeLink full className="footer-resume" />
+      <ResumeLink className="footer-resume" />
     </footer>
   )
 }

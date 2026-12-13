@@ -14,13 +14,14 @@ test('desktop composition, all covers, destinations and editorial previews', asy
   expect(sidebar?.width).toBe(334)
   await page.getByRole('button', { name: 'Все проекты' }).click()
   await expect(page.locator('.project-browser-item')).toHaveCount(23)
-  await expect(page.locator('.project-browser-item[href^="/projects/"]')).toHaveCount(11)
+  await expect(page.locator('.project-browser-item[href^="/projects/"]')).toHaveCount(14)
   await expect(page.locator('.project-browser-item[target="_blank"]')).toHaveCount(9)
   await expect(page.locator('.project-browser-item[href*="DYZ5RhaMLog"]')).toContainText('Анонс вечеринки Луч')
-  await page.getByRole('dialog').getByRole('button', { name: /Ghost In The Shell/ }).click()
-  await expect(page.locator('.project-preview-image')).toBeVisible()
-  await page.getByRole('button', { name: 'Закрыть', exact: true }).click()
-  await expect(page.getByRole('dialog')).not.toBeVisible()
+  await page.getByRole('dialog').getByRole('link', { name: /Ghost In The Shell/ }).click()
+  await expect(page).toHaveURL('/projects/ghost-in-the-shell')
+  await expect(page.locator('.case-gallery img').first()).toBeVisible()
+  await page.getByRole('link', { name: '← Назад', exact: true }).click()
+  await expect(page).toHaveURL('/')
   const images = await page.locator('.canvas-card img').evaluateAll(async images => {
     for (const img of images as HTMLImageElement[]) {
       const source = img.dataset.src!

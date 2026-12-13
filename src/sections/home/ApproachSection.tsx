@@ -12,7 +12,7 @@ export function ApproachSection() {
         <p>В&nbsp;индустрии бытует мнение, что интересоваться всем — значит не&nbsp;разбираться ни&nbsp;в&nbsp;чём. Я&nbsp;смотрю на&nbsp;это иначе: интерес к&nbsp;разным сферам науки и&nbsp;искусства помогает тоньше чувствовать контекст и&nbsp;выбирать по-настоящему изящные и&nbsp;точные решения, а&nbsp;эмпатия и&nbsp;глубокое понимание процессов позволяет воплощать масштабные проекты: создавать для&nbsp;людей и&nbsp;вместе с&nbsp;людьми.</p>
         <div id="contact" className="contact-links">
           <OptionalLink href={profile.contact} className="statement contact-link">Написать мне →</OptionalLink>
-          <ResumeLink full className="mobile-resume statement" />
+          <ResumeLink className="mobile-resume statement" />
         </div>
       </div>
     </section>

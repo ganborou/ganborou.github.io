@@ -388,3 +388,17 @@
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+/* Case-page chrome; artwork keeps its original colors. */
+html:has(.case-shell) { background: #FDFCFB; }
+.case-shell { --color-paper: #FDFCFB; --color-ink: #1C2430; min-height: 100vh; background: #FDFCFB; color: #1C2430; }
+.case-shell .back-link, .case-shell .case-year { color: #1C2430; }
+.case-shell .case-gallery { background: #FDFCFB; }
+.editorial-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 24px; padding: 0 48px 48px; }
+.editorial-photo--opening, .editorial-photo--wide, .editorial-photo--closing { grid-column: 1 / -1; }
+.editorial-photo--closing { width: min(70vw, 720px); justify-self: center; margin-top: 48px; }
+.editorial-photo--opening { width: min(70vw, 720px); justify-self: center; margin-bottom: 48px; }
+.editorial-gallery .editorial-photo img { width: 100%; height: auto; }
+
+/* Shared resume label on the home, categories and case pages. */
+.resume-download { font-family: var(--font-sans); font-size: 24px; font-weight: 600; font-style: italic; line-height: 1.3; color: #1C2430; text-transform: none; white-space: nowrap; }

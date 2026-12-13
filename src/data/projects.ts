@@ -1,4 +1,7 @@
 import type { Project } from '../types/portfolio'
+import ghostImages from './editorials/ghost-in-the-shell.json'
+import industrialImages from './editorials/industrial.json'
+import concreteImages from './editorials/concrete.json'
 import volnaImages from './volna-images.json'
 import ministryImages from './ministry-images.json'
 import marathonImages from './cultural-marathon-images.json'
@@ -9,7 +12,30 @@ import lovemachineImages from './lovemachine-images.json'
 import digitalLoveImages from './digital-love-images.json'
 import redesignImages from './redesign-images.json'
 
+const editorialSummary = 'Продумала концепцию съёмки, составила мудборды с референсами по постановке кадра и цветокоррекции, стайлборды и фейсчарт. Стилизовала съёмку, подобрала фотографа и согласовала локации и финальную ретушь.'
+
 export const projects: Project[] = [
+  {
+    slug: 'ghost-in-the-shell', category: 'editorial',
+    title: 'Фото-эдиториал Ghost In The Shell',
+    year: '2026',
+    summary: editorialSummary,
+    images: ghostImages.length ? ghostImages : [{ src: '/media/home-canvas/preview-12-hq-2076.webp', alt: 'Фото-эдиториал Ghost In The Shell — обложка', width: 2076, height: 1665 }],
+  },
+  {
+    slug: 'industrial', category: 'editorial',
+    title: 'Фото-эдиториал Индастриал',
+    year: '2025',
+    summary: editorialSummary,
+    images: industrialImages.length ? industrialImages : [{ src: '/media/home-canvas/preview-26-hq-2076.webp', alt: 'Фото-эдиториал Индастриал — обложка', width: 2076, height: 1665 }],
+  },
+  {
+    slug: 'concrete', category: 'editorial',
+    title: 'Фото-эдиториал Бетон',
+    year: '2026',
+    summary: editorialSummary,
+    images: concreteImages.length ? concreteImages : [{ src: '/media/home-canvas/preview-29-hq-2076.webp', alt: 'Фото-эдиториал Бетон — обложка', width: 2076, height: 1661 }],
+  },
   {
     slug: 'redesign', category: 'product',
     title: 'Редизайн продукта и внедрение дизайн-системы',

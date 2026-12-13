@@ -6,16 +6,17 @@ import { NotFoundPage } from './NotFoundPage'
 import { PortfolioImage } from '../components/PortfolioImage'
 import { CharmerGallery } from '../components/CharmerGallery'
 import { OnboardingGallery } from '../components/OnboardingGallery'
+import { EditorialGallery } from '../components/EditorialGallery'
 
 export function ProjectPage() {
   const { slug } = useParams()
   const location = useLocation()
   const project = projects.find((item) => item.slug === slug)
   if (!project) return <NotFoundPage />
-  const categoryPath = `/work/${project.category}`
-  const fromCanvas = location.state?.fromCanvas === true
+  const categoryPath = project.category === 'editorial' ? '/' : `/work/${project.category}`
+  const fromCanvas = location.state?.fromCanvas === true || project.category === 'editorial'
 
-  return <>
+  return <div className="case-shell">
     <PageHeader backTo={fromCanvas ? '/' : categoryPath} />
     <main id="main-content" tabIndex={-1} className={`case-page case-page--${project.slug}`}>
       <div className="case-header page-container">
@@ -24,7 +25,7 @@ export function ProjectPage() {
         {project.year && <p className="case-year">{project.year}</p>}
         {project.externalUrl && <a href={project.externalUrl} target="_blank" rel="noopener noreferrer" className="text-link resume-link case-external">{project.externalLabel ?? 'Смотреть сайт →'}</a>}
       </div>
-      {project.slug === 'onboarding' ? <OnboardingGallery /> : project.slug === 'charmer' ? <CharmerGallery /> : <div className="case-gallery" aria-label="Материалы проекта">
+      {project.category === 'editorial' ? <EditorialGallery images={project.images} /> : project.slug === 'onboarding' ? <OnboardingGallery /> : project.slug === 'charmer' ? <CharmerGallery /> : <div className="case-gallery" aria-label="Материалы проекта">
         {project.images.map((image, index) => image.videoUrl ? <iframe
           key={image.src}
           className="case-video"
@@ -52,5 +53,5 @@ export function ProjectPage() {
         <OptionalLink href={profile.contact}>Написать мне →</OptionalLink>
       </div>
     </main>
-  </>
+  </div>
 }

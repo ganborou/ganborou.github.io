@@ -26,7 +26,7 @@ export interface CaseImage {
 
 export interface Project {
   slug: string
-  category: CategoryId
+  category: CategoryId | 'editorial'
   title: string
   displayTitle?: string
   year?: string

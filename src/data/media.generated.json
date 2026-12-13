@@ -856,5 +856,257 @@
     "srcSet": "/media/projects/redesign/7-480.webp 480w, /media/projects/redesign/7-960.webp 960w, /media/projects/redesign/7-1440.webp 1440w, /media/projects/redesign/7-1920.webp 1920w, /media/projects/redesign/7-2880.webp 2880w",
     "width": 2880,
     "height": 936
+  },
+  "/media/projects/editorials/ghost-in-the-shell/01.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/01-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/01-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/01-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/01-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/01-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/01-2880.webp 2880w",
+    "width": 5304,
+    "height": 7952
+  },
+  "/media/projects/editorials/ghost-in-the-shell/02.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/02-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/02-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/02-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/02-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/02-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/02-2880.webp 2880w",
+    "width": 5304,
+    "height": 7952
+  },
+  "/media/projects/editorials/ghost-in-the-shell/03.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/03-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/03-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/03-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/03-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/03-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/03-2880.webp 2880w",
+    "width": 5293,
+    "height": 7935
+  },
+  "/media/projects/editorials/ghost-in-the-shell/04.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/04-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/04-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/04-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/04-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/04-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/04-2880.webp 2880w",
+    "width": 4701,
+    "height": 7048
+  },
+  "/media/projects/editorials/ghost-in-the-shell/05.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/05-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/05-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/05-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/05-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/05-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/05-2880.webp 2880w",
+    "width": 5260,
+    "height": 7886
+  },
+  "/media/projects/editorials/ghost-in-the-shell/06.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/06-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/06-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/06-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/06-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/06-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/06-2880.webp 2880w",
+    "width": 7952,
+    "height": 5304
+  },
+  "/media/projects/editorials/ghost-in-the-shell/07.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/07-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/07-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/07-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/07-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/07-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/07-2880.webp 2880w",
+    "width": 5304,
+    "height": 7952
+  },
+  "/media/projects/editorials/ghost-in-the-shell/08.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/08-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/08-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/08-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/08-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/08-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/08-2880.webp 2880w",
+    "width": 5304,
+    "height": 7952
+  },
+  "/media/projects/editorials/ghost-in-the-shell/09.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/09-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/09-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/09-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/09-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/09-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/09-2880.webp 2880w",
+    "width": 5304,
+    "height": 7952
+  },
+  "/media/projects/editorials/ghost-in-the-shell/10.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/10-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/10-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/10-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/10-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/10-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/10-2880.webp 2880w",
+    "width": 5304,
+    "height": 7952
+  },
+  "/media/projects/editorials/ghost-in-the-shell/11.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/11-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/11-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/11-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/11-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/11-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/11-2880.webp 2880w",
+    "width": 5304,
+    "height": 7952
+  },
+  "/media/projects/editorials/ghost-in-the-shell/12.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/12-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/12-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/12-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/12-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/12-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/12-2880.webp 2880w",
+    "width": 5304,
+    "height": 7952
+  },
+  "/media/projects/editorials/ghost-in-the-shell/13.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/13-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/13-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/13-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/13-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/13-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/13-2880.webp 2880w",
+    "width": 5074,
+    "height": 7607
+  },
+  "/media/projects/editorials/ghost-in-the-shell/14.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/14-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/14-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/14-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/14-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/14-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/14-2880.webp 2880w",
+    "width": 4994,
+    "height": 7487
+  },
+  "/media/projects/editorials/ghost-in-the-shell/15.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/15-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/15-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/15-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/15-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/15-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/15-2880.webp 2880w",
+    "width": 5304,
+    "height": 7952
+  },
+  "/media/projects/editorials/ghost-in-the-shell/16.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/16-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/16-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/16-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/16-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/16-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/16-2880.webp 2880w",
+    "width": 5304,
+    "height": 7952
+  },
+  "/media/projects/editorials/ghost-in-the-shell/17.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/17-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/17-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/17-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/17-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/17-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/17-2880.webp 2880w",
+    "width": 5304,
+    "height": 7952
+  },
+  "/media/projects/editorials/ghost-in-the-shell/18.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/18-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/18-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/18-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/18-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/18-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/18-2880.webp 2880w",
+    "width": 5052,
+    "height": 7574
+  },
+  "/media/projects/editorials/ghost-in-the-shell/19.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/19-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/19-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/19-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/19-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/19-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/19-2880.webp 2880w",
+    "width": 5304,
+    "height": 7952
+  },
+  "/media/projects/editorials/ghost-in-the-shell/20.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/20-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/20-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/20-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/20-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/20-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/20-2880.webp 2880w",
+    "width": 5279,
+    "height": 7915
+  },
+  "/media/projects/editorials/ghost-in-the-shell/21.jpg": {
+    "src": "/media/projects/editorials/ghost-in-the-shell/21-2880.webp",
+    "srcSet": "/media/projects/editorials/ghost-in-the-shell/21-480.webp 480w, /media/projects/editorials/ghost-in-the-shell/21-960.webp 960w, /media/projects/editorials/ghost-in-the-shell/21-1440.webp 1440w, /media/projects/editorials/ghost-in-the-shell/21-2400.webp 2400w, /media/projects/editorials/ghost-in-the-shell/21-2880.webp 2880w",
+    "width": 5304,
+    "height": 7952
+  },
+  "/media/projects/editorials/industrial/01.jpg": {
+    "src": "/media/projects/editorials/industrial/01-1440.webp",
+    "srcSet": "/media/projects/editorials/industrial/01-480.webp 480w, /media/projects/editorials/industrial/01-960.webp 960w, /media/projects/editorials/industrial/01-1440.webp 1440w",
+    "width": 1440,
+    "height": 1916
+  },
+  "/media/projects/editorials/industrial/02.jpg": {
+    "src": "/media/projects/editorials/industrial/02-1440.webp",
+    "srcSet": "/media/projects/editorials/industrial/02-480.webp 480w, /media/projects/editorials/industrial/02-960.webp 960w, /media/projects/editorials/industrial/02-1440.webp 1440w",
+    "width": 1440,
+    "height": 1916
+  },
+  "/media/projects/editorials/industrial/03.jpg": {
+    "src": "/media/projects/editorials/industrial/03-1440.webp",
+    "srcSet": "/media/projects/editorials/industrial/03-480.webp 480w, /media/projects/editorials/industrial/03-960.webp 960w, /media/projects/editorials/industrial/03-1440.webp 1440w",
+    "width": 1440,
+    "height": 1916
+  },
+  "/media/projects/editorials/industrial/04.jpg": {
+    "src": "/media/projects/editorials/industrial/04-1440.webp",
+    "srcSet": "/media/projects/editorials/industrial/04-480.webp 480w, /media/projects/editorials/industrial/04-960.webp 960w, /media/projects/editorials/industrial/04-1440.webp 1440w",
+    "width": 1440,
+    "height": 1916
+  },
+  "/media/projects/editorials/industrial/05.jpg": {
+    "src": "/media/projects/editorials/industrial/05-1440.webp",
+    "srcSet": "/media/projects/editorials/industrial/05-480.webp 480w, /media/projects/editorials/industrial/05-960.webp 960w, /media/projects/editorials/industrial/05-1440.webp 1440w",
+    "width": 1440,
+    "height": 1916
+  },
+  "/media/projects/editorials/industrial/06.jpg": {
+    "src": "/media/projects/editorials/industrial/06-1440.webp",
+    "srcSet": "/media/projects/editorials/industrial/06-480.webp 480w, /media/projects/editorials/industrial/06-960.webp 960w, /media/projects/editorials/industrial/06-1440.webp 1440w",
+    "width": 1440,
+    "height": 1916
+  },
+  "/media/projects/editorials/industrial/07.jpg": {
+    "src": "/media/projects/editorials/industrial/07-1440.webp",
+    "srcSet": "/media/projects/editorials/industrial/07-480.webp 480w, /media/projects/editorials/industrial/07-960.webp 960w, /media/projects/editorials/industrial/07-1440.webp 1440w",
+    "width": 1440,
+    "height": 1919
+  },
+  "/media/projects/editorials/industrial/08.jpg": {
+    "src": "/media/projects/editorials/industrial/08-1440.webp",
+    "srcSet": "/media/projects/editorials/industrial/08-480.webp 480w, /media/projects/editorials/industrial/08-960.webp 960w, /media/projects/editorials/industrial/08-1440.webp 1440w",
+    "width": 1440,
+    "height": 1918
+  },
+  "/media/projects/editorials/industrial/09.jpg": {
+    "src": "/media/projects/editorials/industrial/09-1440.webp",
+    "srcSet": "/media/projects/editorials/industrial/09-480.webp 480w, /media/projects/editorials/industrial/09-960.webp 960w, /media/projects/editorials/industrial/09-1440.webp 1440w",
+    "width": 1440,
+    "height": 1918
+  },
+  "/media/projects/editorials/industrial/10.jpg": {
+    "src": "/media/projects/editorials/industrial/10-1440.webp",
+    "srcSet": "/media/projects/editorials/industrial/10-480.webp 480w, /media/projects/editorials/industrial/10-960.webp 960w, /media/projects/editorials/industrial/10-1440.webp 1440w",
+    "width": 1440,
+    "height": 1920
+  },
+  "/media/projects/editorials/industrial/11.jpg": {
+    "src": "/media/projects/editorials/industrial/11-1440.webp",
+    "srcSet": "/media/projects/editorials/industrial/11-480.webp 480w, /media/projects/editorials/industrial/11-960.webp 960w, /media/projects/editorials/industrial/11-1440.webp 1440w",
+    "width": 1440,
+    "height": 1918
+  },
+  "/media/projects/editorials/industrial/12.jpg": {
+    "src": "/media/projects/editorials/industrial/12-1440.webp",
+    "srcSet": "/media/projects/editorials/industrial/12-480.webp 480w, /media/projects/editorials/industrial/12-960.webp 960w, /media/projects/editorials/industrial/12-1440.webp 1440w",
+    "width": 1440,
+    "height": 1918
+  },
+  "/media/projects/editorials/industrial/13.jpg": {
+    "src": "/media/projects/editorials/industrial/13-1440.webp",
+    "srcSet": "/media/projects/editorials/industrial/13-480.webp 480w, /media/projects/editorials/industrial/13-960.webp 960w, /media/projects/editorials/industrial/13-1440.webp 1440w",
+    "width": 1440,
+    "height": 1920
+  },
+  "/media/projects/editorials/concrete/01.jpg": {
+    "src": "/media/projects/editorials/concrete/01-2880.webp",
+    "srcSet": "/media/projects/editorials/concrete/01-480.webp 480w, /media/projects/editorials/concrete/01-960.webp 960w, /media/projects/editorials/concrete/01-1440.webp 1440w, /media/projects/editorials/concrete/01-2400.webp 2400w, /media/projects/editorials/concrete/01-2880.webp 2880w",
+    "width": 3509,
+    "height": 5263
+  },
+  "/media/projects/editorials/concrete/02.jpg": {
+    "src": "/media/projects/editorials/concrete/02-2880.webp",
+    "srcSet": "/media/projects/editorials/concrete/02-480.webp 480w, /media/projects/editorials/concrete/02-960.webp 960w, /media/projects/editorials/concrete/02-1440.webp 1440w, /media/projects/editorials/concrete/02-2400.webp 2400w, /media/projects/editorials/concrete/02-2880.webp 2880w",
+    "width": 4000,
+    "height": 6000
+  },
+  "/media/projects/editorials/concrete/03.jpg": {
+    "src": "/media/projects/editorials/concrete/03-1707.webp",
+    "srcSet": "/media/projects/editorials/concrete/03-480.webp 480w, /media/projects/editorials/concrete/03-960.webp 960w, /media/projects/editorials/concrete/03-1440.webp 1440w, /media/projects/editorials/concrete/03-1707.webp 1707w",
+    "width": 1707,
+    "height": 2560
+  },
+  "/media/projects/editorials/concrete/04.jpg": {
+    "src": "/media/projects/editorials/concrete/04-2880.webp",
+    "srcSet": "/media/projects/editorials/concrete/04-480.webp 480w, /media/projects/editorials/concrete/04-960.webp 960w, /media/projects/editorials/concrete/04-1440.webp 1440w, /media/projects/editorials/concrete/04-2400.webp 2400w, /media/projects/editorials/concrete/04-2880.webp 2880w",
+    "width": 3072,
+    "height": 4095
+  },
+  "/media/projects/editorials/concrete/05.jpg": {
+    "src": "/media/projects/editorials/concrete/05-2880.webp",
+    "srcSet": "/media/projects/editorials/concrete/05-480.webp 480w, /media/projects/editorials/concrete/05-960.webp 960w, /media/projects/editorials/concrete/05-1440.webp 1440w, /media/projects/editorials/concrete/05-2400.webp 2400w, /media/projects/editorials/concrete/05-2880.webp 2880w",
+    "width": 3071,
+    "height": 4096
+  },
+  "/media/projects/editorials/concrete/06.jpg": {
+    "src": "/media/projects/editorials/concrete/06-2880.webp",
+    "srcSet": "/media/projects/editorials/concrete/06-480.webp 480w, /media/projects/editorials/concrete/06-960.webp 960w, /media/projects/editorials/concrete/06-1440.webp 1440w, /media/projects/editorials/concrete/06-2400.webp 2400w, /media/projects/editorials/concrete/06-2880.webp 2880w",
+    "width": 3072,
+    "height": 4095
+  },
+  "/media/projects/editorials/concrete/07.jpg": {
+    "src": "/media/projects/editorials/concrete/07-2880.webp",
+    "srcSet": "/media/projects/editorials/concrete/07-480.webp 480w, /media/projects/editorials/concrete/07-960.webp 960w, /media/projects/editorials/concrete/07-1440.webp 1440w, /media/projects/editorials/concrete/07-2400.webp 2400w, /media/projects/editorials/concrete/07-2880.webp 2880w",
+    "width": 3072,
+    "height": 4096
+  },
+  "/media/projects/editorials/concrete/08.jpg": {
+    "src": "/media/projects/editorials/concrete/08-2880.webp",
+    "srcSet": "/media/projects/editorials/concrete/08-480.webp 480w, /media/projects/editorials/concrete/08-960.webp 960w, /media/projects/editorials/concrete/08-1440.webp 1440w, /media/projects/editorials/concrete/08-2400.webp 2400w, /media/projects/editorials/concrete/08-2880.webp 2880w",
+    "width": 3072,
+    "height": 4095
   }
 }

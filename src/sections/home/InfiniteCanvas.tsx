@@ -1,5 +1,6 @@
 import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router'
+import { keepShortWords } from '../../utils/typography'
 import { canvasArrangement, canvasPreviews, getProjectActionLabel, type CanvasPreview } from '../../data/home-canvas'
 
 const STORAGE_KEY = 'portfolio-canvas-position-v2'
@@ -37,14 +38,21 @@ export function InfiniteCanvas({ onPreview }: { onPreview: (preview: CanvasPrevi
       tiles.forEach((tile, index) => {
         const left = modulo((index % COLUMNS) * tileWidth - x + tileWidth, COLUMNS * tileWidth) - tileWidth
         const top = modulo(Math.floor(index / COLUMNS) * tileHeight - y + tileHeight, ROWS * tileHeight) - tileHeight
-        tile.style.transform = `translate3d(${left}px, ${top}px, 0)`
+        // Snap shared edges to physical pixels, including at fractional DPR.
+        const dpr = window.devicePixelRatio || 1
+        const snap = (value: number) => Math.round(value * dpr) / dpr
+        tile.style.width = `${snap(left + tileWidth) - snap(left)}px`
+        tile.style.height = `${snap(top + tileHeight) - snap(top)}px`
+        tile.style.transform = `translate3d(${snap(left)}px, ${snap(top)}px, 0)`
         const visible = left < width && left + tileWidth > 0 && top < height && top + tileHeight > 0
         tile.style.visibility = visible ? 'visible' : 'hidden'
         tile.tabIndex = visible ? 0 : -1
         const nearby = left < width + tileWidth && left + tileWidth > -tileWidth && top < height + tileHeight && top + tileHeight > -tileHeight
         const img = tile.querySelector('img')!
-        if (nearby && !img.getAttribute('src')) {
+        if (nearby) {
           img.sizes = `${Math.ceil(tileWidth)}px`
+        }
+        if (nearby && !img.getAttribute('src')) {
           img.srcset = img.dataset.srcset!
           img.src = img.dataset.src!
         }
@@ -207,7 +215,7 @@ export function InfiniteCanvas({ onPreview }: { onPreview: (preview: CanvasPrevi
       const contents = <>
         <img data-src={preview.src} data-srcset={preview.srcSet} width={692} height={555} alt="" draggable={false} decoding="async" />
         <span className="canvas-card-overlay">
-          <span className="canvas-card-title">{project.title}</span>
+          <span className="canvas-card-title">{keepShortWords(project.title)}</span>
           <span className="canvas-card-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</span>
           <span className="canvas-card-action">{getProjectActionLabel(project)} →</span>
         </span>

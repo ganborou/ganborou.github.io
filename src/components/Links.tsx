@@ -15,8 +15,8 @@ export function OptionalLink({ href, children, className = '', download }: {
   ) : <span className={className}>{children}</span>
 }
 
-export function ResumeLink({ full = false, className = '' }: { full?: boolean; className?: string }) {
-  return <OptionalLink href={profile.resume} download className={`resume-link ${className}`}>{full ? 'Скачать резюме' : 'Резюме'} ↓</OptionalLink>
+export function ResumeLink({ className = '' }: { className?: string }) {
+  return <OptionalLink href={profile.resume} download className={`resume-link resume-download ${className}`}>Резюме ↓</OptionalLink>
 }
 
 export function PageHeader({ backTo = '/#work' }: { backTo?: string }) {

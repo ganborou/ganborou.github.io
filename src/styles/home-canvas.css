@@ -3,7 +3,7 @@ body.has-infinite-canvas { overflow: hidden; overscroll-behavior: none; }
 .canvas-home { --canvas-ink: #1c2430; color: var(--canvas-ink); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
 .infinite-canvas { position: fixed; inset: 0; overflow: hidden; background: #bcbdc6; touch-action: pinch-zoom; overscroll-behavior: none; cursor: grab; user-select: none; -webkit-user-select: none; }
-.canvas-card { position: absolute; top: 0; left: 0; width: var(--tile-width); height: var(--tile-height); padding: 0; margin: 0; border: 0; border-right: 1px solid #ffffff60; border-bottom: 1px solid #ffffff60; background: #bcbdc6; overflow: hidden; text-align: left; text-decoration: none; color: #fff; cursor: pointer; contain: layout style; will-change: transform; container-type: inline-size; }
+.canvas-card { position: absolute; top: 0; left: 0; width: var(--tile-width); height: var(--tile-height); padding: 0; margin: 0; border: 0; background: #bcbdc6; overflow: hidden; text-align: left; text-decoration: none; color: #fff; cursor: pointer; contain: layout style; will-change: transform; container-type: inline-size; }
 .canvas-card > img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
 .canvas-card-overlay { display: flex; position: absolute; inset: 0; flex-direction: column; align-items: flex-start; padding: 5.87cqw; background: rgb(28 36 48 / .4); opacity: 0; transition: opacity .2s ease; pointer-events: none; }
 .canvas-card-title { display: block; max-width: 90%; font-size: 7.83cqw; line-height: 1.3; font-weight: 600; text-wrap: pretty; }
@@ -28,9 +28,10 @@ body.has-infinite-canvas { overflow: hidden; overscroll-behavior: none; }
 .profile-bio { margin-top: 40px; }
 .profile-bio p { margin: 0; }
 .profile-bio p + p { margin-top: 19px; }
-.profile-resume { display: flex; justify-content: center; align-items: center; gap: 2px; min-height: 54px; padding: 15px; border-radius: 10px; background: rgb(222 252 135 / .92); backdrop-filter: blur(2.5px); font-size: 18px; font-weight: 600; line-height: 24px; text-decoration: none; transition: background .18s; }
-.profile-resume img, .profile-contacts img { width: 24px; height: 24px; flex: none; }
+.profile-resume { display: flex; justify-content: center; align-items: center; gap: 2px; min-height: 54px; padding: 15px; border-radius: 10px; background: rgb(222 252 135 / .92); backdrop-filter: blur(2.5px); text-decoration: none; transition: background .18s; }
+.profile-contacts img { width: 24px; height: 24px; flex: none; }
 .profile-resume:hover { background: #d9ff69; }
+.profile-resume.resume-download { font-size: 18px; font-weight: 600; font-style: italic; }
 .profile-contacts { display: flex; flex-direction: column; gap: 5px; }
 .profile-contacts a { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 10px; background: rgb(255 255 255 / .92); backdrop-filter: blur(2.5px); transition: background .18s; }
 .profile-contacts a:hover { background: #d9ff69; }
@@ -63,3 +64,5 @@ body.has-infinite-canvas { overflow: hidden; overscroll-behavior: none; }
 @media (prefers-reduced-motion: reduce) {
   .canvas-card-overlay, .profile-resume, .profile-contacts a, .canvas-catalog-button { transition: none; }
 }
+
+.project-browser-action { display: block; margin-top: 6px; font-size: 12px; line-height: 1.3; font-weight: 600; }
