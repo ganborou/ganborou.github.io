@@ -4,6 +4,8 @@ export interface CanvasProject {
   tags: string[]
   /** Only confirmed destinations belong here. Missing destinations open the preview. */
   href?: string
+  hoverVideo?: string
+  autoplayPreview?: boolean
   destination: 'internal' | 'external' | 'editorial'
 }
 
@@ -26,10 +28,10 @@ export const canvasProjects: CanvasProject[] = [
   { id: 'poster-experiments', title: 'Коллекция постеров ’24–25', tags: ['Постеры', 'Вектор', 'AI'], destination: 'internal', href: '/projects/poster-experiments' },
   { id: 'party-posters', title: 'Постеры, афиши, обложки релизов', tags: ['Постеры', 'Вектор'], destination: 'internal', href: '/projects/party-posters' },
   { id: 'lovemachine', title: 'Мерч вечеринки Lovemachine', tags: ['Мерч', 'Иллюстрация'], destination: 'internal', href: '/projects/lovemachine' },
-  { id: 'digital-love', title: 'Визуальное исследование: любовь', tags: ['Анимация', 'Арт'], destination: 'internal', href: '/projects/digital-love' },
+  { id: 'digital-love', title: 'Визуальное исследование: любовь', tags: ['Анимация', 'Арт'], destination: 'internal', href: '/projects/digital-love', hoverVideo: '/media/home-canvas/digital-love-hover.mp4', autoplayPreview: true },
   { id: 'ghost-in-the-shell', title: 'Фото-эдиториал Ghost In The Shell', tags: ['Арт-дирекшен', 'Стайлинг', 'Продюсирование съёмки'], destination: 'editorial', href: '/projects/ghost-in-the-shell' },
   { id: 'reality', title: 'Визуальное исследование: реальность', tags: ['Постеры', 'Вектор'], destination: 'external', href: 'https://www.behance.net/gallery/240928091/Reality-Check-Sticker-Set' },
-  { id: 'animated-announcement', title: 'Анонс вечеринки Луч', tags: ['Анимация', 'After Effects'], destination: 'external', href: 'https://www.instagram.com/reel/DYZ5RhaMLog/' },
+  { id: 'animated-announcement', title: 'Анонс вечеринки Луч', tags: ['Анимация', 'After Effects'], destination: 'external', href: 'https://www.instagram.com/reel/DYZ5RhaMLog/', hoverVideo: '/media/home-canvas/luch-hover.mp4', autoplayPreview: true },
   { id: 'avito-finance', title: 'Авито Финансы', tags: ['Сайт'], destination: 'external', href: 'https://www.behance.net/gallery/251155559/Avito-Finance-Website' },
   { id: 'sber-sound', title: 'Сберзвук: Новый год', tags: ['Спецпроект'], destination: 'external', href: 'https://www.behance.net/gallery/188175923/Sberzvuks-New-Year-Special-Project-Website' },
   { id: 'mental-health', title: 'Серия постеров о ментальном здоровье', tags: ['Постер', 'Вектор'], destination: 'external', href: 'https://www.behance.net/gallery/240953149/Mental-Health-Posters-Set' },
@@ -55,9 +57,23 @@ const projectIds = [
 export const canvasPreviews = projectIds.map((projectId, index) => ({
   id: `preview-${String(index + 1).padStart(2, '0')}`,
   project: canvasProjects.find(project => project.id === projectId)!,
-  src: `/media/home-canvas/preview-${String(index + 1).padStart(2, '0')}-hq-960.webp`,
-  srcSet: [480, 960, 1440, 2076].map(width => `/media/home-canvas/preview-${String(index + 1).padStart(2, '0')}-hq-${width}.webp ${width}w`).join(', '),
+  video: projectId === 'animatics'
+    ? `/media/home-canvas/animatics-case-${index === 0 ? '4' : '5'}.mp4`
+    : canvasProjects.find(project => project.id === projectId)!.hoverVideo,
+  autoplay: projectId === 'animatics' || canvasProjects.find(project => project.id === projectId)!.autoplayPreview,
+  videoFit: 'cover' as 'cover' | 'contain',
+  src: index === 10 ? '/media/home-canvas/digital-love-first-frame.webp' : `/media/home-canvas/preview-${String(index + 1).padStart(2, '0')}-hq-960.webp`,
+  srcSet: index === 10 ? '/media/home-canvas/digital-love-first-frame.webp 720w' : [480, 960, 1440, 2076].map(width => `/media/home-canvas/preview-${String(index + 1).padStart(2, '0')}-hq-${width}.webp ${width}w`).join(', '),
 }))
+
+canvasPreviews.push({
+  ...canvasPreviews[4], id: 'preview-charmer-type',
+  video: '/media/home-canvas/charmer-type.mp4', autoplay: true, videoFit: 'contain',
+  src: '/media/home-canvas/charmer-type-poster.webp',
+  srcSet: '/media/home-canvas/charmer-type-poster.webp 1280w',
+})
+// Complete the added row with existing website covers to keep the canvas seamless.
+for (const index of [1, 15, 18]) canvasPreviews.push({ ...canvasPreviews[index], id: `${canvasPreviews[index].id}-repeat` })
 
 export type CanvasPreview = (typeof canvasPreviews)[number]
 
@@ -65,12 +81,13 @@ export type CanvasPreview = (typeof canvasPreviews)[number]
 // 5–7, away from the opening viewport and the immediate vertical wrap seam.
 // The fourth column completes each row outside the initial viewport.
 export const canvasArrangement = [
-  1, 2, 8, 17,
-  5, 6, 7, 4,
-  0, 15, 18, 9,
-  13, 14, 10, 12,
-  25, 19, 20, 27,
+  1, 17, 8, 2,
+  5, 6, 7, 9,
+  27, 15, 18, 10,
+  13, 14, 4, 12,
+  25, 24, 20, 0,
   22, 16, 11, 21,
-  23, 26, 28, 24,
+  23, 26, 28, 19,
   3, 30, 29, 31,
+  33, 34, 35, 32,
 ]

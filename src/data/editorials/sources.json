@@ -21,10 +21,6 @@
       "original": "design-assets/media/projects/editorials/ghost-in-the-shell/DSC09127.jpg"
     },
     {
-      "src": "/media/projects/editorials/ghost-in-the-shell/06.jpg",
-      "original": "design-assets/media/projects/editorials/ghost-in-the-shell/DSC09171.jpg"
-    },
-    {
       "src": "/media/projects/editorials/ghost-in-the-shell/07.jpg",
       "original": "design-assets/media/projects/editorials/ghost-in-the-shell/DSC09164.jpg"
     },
@@ -103,10 +99,6 @@
       "original": "design-assets/media/projects/editorials/industrial/Glorious in all that you beenMy friend...#dark#fashion#gothic#rave#mystic#love#lovestory (2).jpg"
     },
     {
-      "src": "/media/projects/editorials/industrial/05.jpg",
-      "original": "design-assets/media/projects/editorials/industrial/Glorious in all that you beenMy friend...#dark#fashion#gothic#rave#mystic#love#lovestory (3).jpg"
-    },
-    {
       "src": "/media/projects/editorials/industrial/06.jpg",
       "original": "design-assets/media/projects/editorials/industrial/Glorious in all that you beenMy friend...#dark#fashion#gothic#rave#mystic#love#lovestory (5).jpg"
     },
@@ -153,10 +145,6 @@
       "original": "design-assets/media/projects/editorials/concrete/0N6A4288_resized.jpg"
     },
     {
-      "src": "/media/projects/editorials/concrete/04.jpg",
-      "original": "design-assets/media/projects/editorials/concrete/Кани Уэст должен поставить лайк (1).jpg"
-    },
-    {
       "src": "/media/projects/editorials/concrete/05.jpg",
       "original": "design-assets/media/projects/editorials/concrete/Кани Уэст должен поставить лайк (3).jpg"
     },
@@ -171,6 +159,22 @@
     {
       "src": "/media/projects/editorials/concrete/08.jpg",
       "original": "design-assets/media/projects/editorials/concrete/Кани Уэст должен поставить лайк.jpg"
+    },
+    {
+      "src": "/media/projects/editorials/concrete/09.jpg",
+      "original": "design-assets/media/projects/editorials/concrete/0N6A4340.jpg"
+    },
+    {
+      "src": "/media/projects/editorials/concrete/10.jpg",
+      "original": "design-assets/media/projects/editorials/concrete/0N6A4346.jpg"
+    },
+    {
+      "src": "/media/projects/editorials/concrete/11.jpg",
+      "original": "design-assets/media/projects/editorials/concrete/0N6A4350.jpg"
+    },
+    {
+      "src": "/media/projects/editorials/concrete/12.jpg",
+      "original": "design-assets/media/projects/editorials/concrete/0N6A4465.jpg"
     }
   ]
 }

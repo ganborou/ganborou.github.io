@@ -5,7 +5,7 @@ test.skip(({ isMobile }) => isMobile, 'Desktop MVP; mobile design is pending.')
 test.beforeEach(async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
-  await expect(page.locator('.canvas-card')).toHaveCount(32)
+  await expect(page.locator('.canvas-card')).toHaveCount(36)
 })
 
 test('desktop composition, all covers, destinations and editorial previews', async ({ page }) => {
@@ -41,7 +41,7 @@ test('wraps in both axes without gaps or growing DOM; sidebar stays fixed', asyn
   for (const [dx, dy] of [[9000,0],[-19000,0],[0,19000],[0,-29000],[27000,33000],[-49000,-44000]]) {
     await page.mouse.wheel(dx,dy)
     await page.waitForTimeout(80)
-    expect(await page.locator('.canvas-card').count()).toBe(32)
+    expect(await page.locator('.canvas-card').count()).toBe(36)
     const covered = await page.evaluate(() => {
       for(let x=4;x<innerWidth;x+=100) for(let y=4;y<innerHeight;y+=100) {
         if(!document.elementsFromPoint(x,y).some(e=>e.classList.contains('canvas-card'))) return false

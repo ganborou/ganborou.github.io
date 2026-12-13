@@ -43,7 +43,7 @@ export const categories: Category[] = [
     description: ['В раздел включены афиши вечеринок и других мероприятий в Москве и Санкт-Петербурге, а также мои творческие эксперименты в формате постеров. В работе использовала ручные эскизы, векторные и растровые редакторы и нейросети.'],
     projects: [
       { slug: 'poster-experiments', title: 'Эксперименты с типографикой и векторными иллюстрациями', image: media + 'posters-experiments.png', available: true },
-      { slug: 'party-posters', title: 'Афиши вечеринок и других локальных мероприятий', image: media + 'posters-parties.png', available: true },
+      { slug: 'party-posters', title: 'Постеры, афиши, обложки релизов', image: media + 'posters-parties.png', available: true },
     ],
   },
   {

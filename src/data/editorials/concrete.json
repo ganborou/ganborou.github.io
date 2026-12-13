@@ -18,33 +18,51 @@
     "height": 2560
   },
   {
-    "src": "/media/projects/editorials/concrete/04.jpg",
-    "alt": "Фото-эдиториал Бетон — кадр 4",
-    "width": 3072,
-    "height": 4095
-  },
-  {
     "src": "/media/projects/editorials/concrete/05.jpg",
-    "alt": "Фото-эдиториал Бетон — кадр 5",
+    "alt": "Фото-эдиториал Бетон — кадр 4",
     "width": 3071,
     "height": 4096
   },
   {
     "src": "/media/projects/editorials/concrete/06.jpg",
-    "alt": "Фото-эдиториал Бетон — кадр 6",
+    "alt": "Фото-эдиториал Бетон — кадр 5",
     "width": 3072,
     "height": 4095
   },
   {
     "src": "/media/projects/editorials/concrete/07.jpg",
-    "alt": "Фото-эдиториал Бетон — кадр 7",
+    "alt": "Фото-эдиториал Бетон — кадр 6",
     "width": 3072,
     "height": 4096
   },
   {
     "src": "/media/projects/editorials/concrete/08.jpg",
-    "alt": "Фото-эдиториал Бетон — кадр 8",
+    "alt": "Фото-эдиториал Бетон — кадр 7",
     "width": 3072,
     "height": 4095
+  },
+  {
+    "src": "/media/projects/editorials/concrete/09.jpg",
+    "alt": "Фото-эдиториал Бетон — кадр 8",
+    "width": 3754,
+    "height": 5631
+  },
+  {
+    "src": "/media/projects/editorials/concrete/10.jpg",
+    "alt": "Фото-эдиториал Бетон — кадр 9",
+    "width": 4000,
+    "height": 6000
+  },
+  {
+    "src": "/media/projects/editorials/concrete/11.jpg",
+    "alt": "Фото-эдиториал Бетон — кадр 10",
+    "width": 3922,
+    "height": 5883
+  },
+  {
+    "src": "/media/projects/editorials/concrete/12.jpg",
+    "alt": "Фото-эдиториал Бетон — кадр 11",
+    "width": 3292,
+    "height": 4938
   }
 ]

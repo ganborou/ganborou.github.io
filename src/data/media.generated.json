@@ -1108,5 +1108,65 @@
     "srcSet": "/media/projects/editorials/concrete/08-480.webp 480w, /media/projects/editorials/concrete/08-960.webp 960w, /media/projects/editorials/concrete/08-1440.webp 1440w, /media/projects/editorials/concrete/08-2400.webp 2400w, /media/projects/editorials/concrete/08-2880.webp 2880w",
     "width": 3072,
     "height": 4095
+  },
+  "/media/projects/editorials/concrete/09.jpg": {
+    "src": "/media/projects/editorials/concrete/09-2880.webp",
+    "srcSet": "/media/projects/editorials/concrete/09-480.webp 480w, /media/projects/editorials/concrete/09-960.webp 960w, /media/projects/editorials/concrete/09-1440.webp 1440w, /media/projects/editorials/concrete/09-2400.webp 2400w, /media/projects/editorials/concrete/09-2880.webp 2880w",
+    "width": 3754,
+    "height": 5631
+  },
+  "/media/projects/editorials/concrete/10.jpg": {
+    "src": "/media/projects/editorials/concrete/10-2880.webp",
+    "srcSet": "/media/projects/editorials/concrete/10-480.webp 480w, /media/projects/editorials/concrete/10-960.webp 960w, /media/projects/editorials/concrete/10-1440.webp 1440w, /media/projects/editorials/concrete/10-2400.webp 2400w, /media/projects/editorials/concrete/10-2880.webp 2880w",
+    "width": 4000,
+    "height": 6000
+  },
+  "/media/projects/editorials/concrete/11.jpg": {
+    "src": "/media/projects/editorials/concrete/11-2880.webp",
+    "srcSet": "/media/projects/editorials/concrete/11-480.webp 480w, /media/projects/editorials/concrete/11-960.webp 960w, /media/projects/editorials/concrete/11-1440.webp 1440w, /media/projects/editorials/concrete/11-2400.webp 2400w, /media/projects/editorials/concrete/11-2880.webp 2880w",
+    "width": 3922,
+    "height": 5883
+  },
+  "/media/projects/editorials/concrete/12.jpg": {
+    "src": "/media/projects/editorials/concrete/12-2880.webp",
+    "srcSet": "/media/projects/editorials/concrete/12-480.webp 480w, /media/projects/editorials/concrete/12-960.webp 960w, /media/projects/editorials/concrete/12-1440.webp 1440w, /media/projects/editorials/concrete/12-2400.webp 2400w, /media/projects/editorials/concrete/12-2880.webp 2880w",
+    "width": 3292,
+    "height": 4938
+  },
+  "/media/projects/editorials/concrete/13.jpg": {
+    "src": "/media/projects/editorials/concrete/13-2880.webp",
+    "srcSet": "/media/projects/editorials/concrete/13-480.webp 480w, /media/projects/editorials/concrete/13-960.webp 960w, /media/projects/editorials/concrete/13-1440.webp 1440w, /media/projects/editorials/concrete/13-2400.webp 2400w, /media/projects/editorials/concrete/13-2880.webp 2880w",
+    "width": 3464,
+    "height": 5196
+  },
+  "/media/projects/party-posters/addition-13.png": {
+    "src": "/media/projects/party-posters/addition-13-1440.webp",
+    "srcSet": "/media/projects/party-posters/addition-13-480.webp 480w, /media/projects/party-posters/addition-13-960.webp 960w, /media/projects/party-posters/addition-13-1440.webp 1440w",
+    "width": 1440,
+    "height": 758
+  },
+  "/media/projects/party-posters/addition-14.png": {
+    "src": "/media/projects/party-posters/addition-14-1440.webp",
+    "srcSet": "/media/projects/party-posters/addition-14-480.webp 480w, /media/projects/party-posters/addition-14-960.webp 960w, /media/projects/party-posters/addition-14-1440.webp 1440w",
+    "width": 1440,
+    "height": 758
+  },
+  "/media/projects/party-posters/addition-15.png": {
+    "src": "/media/projects/party-posters/addition-15-1440.webp?v=8773693d64",
+    "srcSet": "/media/projects/party-posters/addition-15-480.webp?v=8773693d64 480w, /media/projects/party-posters/addition-15-960.webp?v=8773693d64 960w, /media/projects/party-posters/addition-15-1440.webp?v=8773693d64 1440w",
+    "width": 1440,
+    "height": 758
+  },
+  "/media/projects/party-posters/addition-16.png": {
+    "src": "/media/projects/party-posters/addition-16-1440.webp?v=1600122666",
+    "srcSet": "/media/projects/party-posters/addition-16-480.webp?v=1600122666 480w, /media/projects/party-posters/addition-16-960.webp?v=1600122666 960w, /media/projects/party-posters/addition-16-1440.webp?v=1600122666 1440w",
+    "width": 1440,
+    "height": 758
+  },
+  "/media/projects/party-posters/addition-17.png": {
+    "src": "/media/projects/party-posters/addition-17-1440.webp?v=afad576025",
+    "srcSet": "/media/projects/party-posters/addition-17-480.webp?v=afad576025 480w, /media/projects/party-posters/addition-17-960.webp?v=afad576025 960w, /media/projects/party-posters/addition-17-1440.webp?v=afad576025 1440w",
+    "width": 1440,
+    "height": 758
   }
 }

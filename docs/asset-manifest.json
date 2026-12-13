@@ -1012,5 +1012,30 @@
     "sourcePath": "design-assets/media/projects/redesign/7.png",
     "publicPath": "/media/projects/redesign/7.webp",
     "lossless": true
+  },
+  {
+    "originalPublicPath": "/media/projects/party-posters/addition-13.png",
+    "sourcePath": "design-assets/media/projects/party-posters/addition-13.png",
+    "publicPath": "/media/projects/party-posters/addition-13.webp"
+  },
+  {
+    "originalPublicPath": "/media/projects/party-posters/addition-14.png",
+    "sourcePath": "design-assets/media/projects/party-posters/addition-14.png",
+    "publicPath": "/media/projects/party-posters/addition-14.webp"
+  },
+  {
+    "originalPublicPath": "/media/projects/party-posters/addition-15.png",
+    "sourcePath": "design-assets/media/projects/party-posters/addition-15.png",
+    "publicPath": "/media/projects/party-posters/addition-15.webp"
+  },
+  {
+    "originalPublicPath": "/media/projects/party-posters/addition-16.png",
+    "sourcePath": "design-assets/media/projects/party-posters/addition-16.png",
+    "publicPath": "/media/projects/party-posters/addition-16.webp"
+  },
+  {
+    "originalPublicPath": "/media/projects/party-posters/addition-17.png",
+    "sourcePath": "design-assets/media/projects/party-posters/addition-17.png",
+    "publicPath": "/media/projects/party-posters/addition-17.webp"
   }
 ]

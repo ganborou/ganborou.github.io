@@ -5,8 +5,25 @@ import { canvasArrangement, canvasPreviews, getProjectActionLabel, type CanvasPr
 
 const STORAGE_KEY = 'portfolio-canvas-position-v2'
 const COLUMNS = 4
-const ROWS = 8
+const ROWS = canvasArrangement.length / COLUMNS
 const modulo = (value: number, period: number) => ((value % period) + period) % period
+
+function stopPreview(card: HTMLElement) {
+  const video = card.querySelector('video')
+  if (!video) return
+  if (video.dataset.autoplay === 'true' && card.style.visibility !== 'hidden') return
+  delete video.dataset.playing
+  video.pause()
+  if (video.readyState > 0) video.currentTime = 0
+}
+
+function playPreview(card: HTMLElement) {
+  const video = card.querySelector('video')
+  if (!video || (video.dataset.autoplay !== 'true' && card.closest('[data-dragging="true"]'))) return
+  if (!video.getAttribute('src')) video.src = video.dataset.src!
+  video.muted = true
+  void video.play().catch(() => { delete video.dataset.playing })
+}
 
 export function InfiniteCanvas({ onPreview }: { onPreview: (preview: CanvasPreview) => void }) {
   const surface = useRef<HTMLElement>(null)
@@ -45,8 +62,11 @@ export function InfiniteCanvas({ onPreview }: { onPreview: (preview: CanvasPrevi
         tile.style.height = `${snap(top + tileHeight) - snap(top)}px`
         tile.style.transform = `translate3d(${snap(left)}px, ${snap(top)}px, 0)`
         const visible = left < width && left + tileWidth > 0 && top < height && top + tileHeight > 0
+        const wasVisible = tile.style.visibility === 'visible'
         tile.style.visibility = visible ? 'visible' : 'hidden'
         tile.tabIndex = visible ? 0 : -1
+        if (!visible) stopPreview(tile)
+        else if (!wasVisible && tile.querySelector('video[data-autoplay="true"]')) playPreview(tile)
         const nearby = left < width + tileWidth && left + tileWidth > -tileWidth && top < height + tileHeight && top + tileHeight > -tileHeight
         const img = tile.querySelector('img')!
         if (nearby) {
@@ -133,6 +153,7 @@ export function InfiniteCanvas({ onPreview }: { onPreview: (preview: CanvasPrevi
         root.setPointerCapture(event.pointerId)
         root.focus({ preventScroll: true })
         root.dataset.dragging = 'true'
+        tiles.forEach(stopPreview)
         dragged.current = true
       }
       const dx = pointer.x - event.clientX, dy = pointer.y - event.clientY
@@ -213,14 +234,35 @@ export function InfiniteCanvas({ onPreview }: { onPreview: (preview: CanvasPrevi
       const preview = canvasPreviews[index]
       const { project } = preview
       const contents = <>
-        <img data-src={preview.src} data-srcset={preview.srcSet} width={692} height={555} alt="" draggable={false} decoding="async" />
+        <img data-src={preview.src} data-srcset={preview.srcSet} width={692} height={555} alt="" draggable={false} decoding="async" style={preview.videoFit === 'contain' ? { objectFit: 'contain', background: '#000000' } : undefined} />
+        {preview.video && <video
+          className="canvas-card-video" data-src={preview.video}
+          style={{ objectFit: preview.videoFit }}
+          data-autoplay={preview.autoplay ? 'true' : undefined}
+          muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1}
+          onPlaying={event => {
+            const video = event.currentTarget
+            const card = video.parentElement!
+            if (card.style.visibility === 'hidden' || (!preview.autoplay && (card.closest('[data-dragging="true"]') || !(card.matches(':hover') || card.matches(':focus-visible'))))) {
+              stopPreview(card)
+              return
+            }
+            video.dataset.playing = 'true'
+          }}
+        />}
         <span className="canvas-card-overlay">
           <span className="canvas-card-title">{keepShortWords(project.title)}</span>
           <span className="canvas-card-tags">{project.tags.map(tag => <span key={tag}>{tag}</span>)}</span>
           <span className="canvas-card-action">{getProjectActionLabel(project)} →</span>
         </span>
       </>
-      const props = { className: 'canvas-card', 'aria-label': project.title, 'data-preview': preview.id }
+      const props = {
+        className: 'canvas-card', 'aria-label': project.title, 'data-preview': preview.id,
+        onPointerEnter: (event: React.PointerEvent<HTMLElement>) => { if (event.pointerType === 'mouse') playPreview(event.currentTarget) },
+        onPointerLeave: (event: React.PointerEvent<HTMLElement>) => stopPreview(event.currentTarget),
+        onFocus: (event: React.FocusEvent<HTMLElement>) => playPreview(event.currentTarget),
+        onBlur: (event: React.FocusEvent<HTMLElement>) => stopPreview(event.currentTarget),
+      }
       return project.href?.startsWith('/')
         ? <Link {...props} key={preview.id} to={project.href} state={{ fromCanvas: true }}>{contents}</Link>
         : project.href
