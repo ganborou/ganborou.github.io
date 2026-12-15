@@ -5,6 +5,7 @@ import { keepShortWords } from '../../utils/typography'
 import { canvasArrangement, canvasPreviews, getProjectActionLabel, type CanvasPreview } from '../../data/home-canvas'
 
 const STORAGE_KEY = 'portfolio-canvas-position-v2'
+const MOBILE_STORAGE_KEY = 'portfolio-canvas-mobile-position-v1'
 const COLUMNS = 4
 const ROWS = canvasArrangement.length / COLUMNS
 const modulo = (value: number, period: number) => ((value % period) + period) % period
@@ -39,15 +40,20 @@ export function InfiniteCanvas({ onPreview }: { onPreview: (preview: CanvasPrevi
     let frame = 0, saveTimer = 0, lastFrame = 0
     let velocityX = 0, velocityY = 0
     let pointer: { id: number; startX: number; startY: number; x: number; y: number; time: number } | null = null
-    let position = { x: 48 / 512, y: 120 / 410 }
-    try {
-      const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) ?? 'null')
-      if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) position = saved
-    } catch { /* Private browsing may disable storage. */ }
+    let mobile = window.matchMedia('(max-width: 767px)').matches
+    const initialPosition = () => mobile ? { x: 227 / 319.16, y: 106 / 255.45 } : { x: 48 / 512, y: 120 / 410 }
+    function readPosition() {
+      try {
+        const saved = JSON.parse(sessionStorage.getItem(mobile ? MOBILE_STORAGE_KEY : STORAGE_KEY) ?? 'null')
+        if (saved && Number.isFinite(saved.x) && Number.isFinite(saved.y)) return { x: saved.x as number, y: saved.y as number }
+      } catch { /* Private browsing may disable storage. */ }
+      return initialPosition()
+    }
+    let position = readPosition()
 
     function save() {
       if (!tileWidth) return
-      try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ x: x / tileWidth, y: y / tileHeight })) } catch { /* Optional persistence. */ }
+      try { sessionStorage.setItem(mobile ? MOBILE_STORAGE_KEY : STORAGE_KEY, JSON.stringify({ x: x / tileWidth, y: y / tileHeight })) } catch { /* Optional persistence. */ }
     }
 
     function draw() {
@@ -117,7 +123,12 @@ export function InfiniteCanvas({ onPreview }: { onPreview: (preview: CanvasPrevi
     function resize() {
       if (tileWidth) position = { x: x / tileWidth, y: y / tileHeight }
       width = root.clientWidth; height = root.clientHeight
-      tileWidth = Math.max(360, width * 512 / 1440)
+      if (mobile !== (width < 768)) {
+        save()
+        mobile = width < 768
+        position = readPosition()
+      }
+      tileWidth = mobile ? width * 319.16 / 393 : Math.max(360, width * 512 / 1440)
       tileHeight = tileWidth * 410 / 512
       x = targetX = position.x * tileWidth
       y = targetY = position.y * tileHeight
@@ -188,7 +199,8 @@ export function InfiniteCanvas({ onPreview }: { onPreview: (preview: CanvasPrevi
       root.focus({ preventScroll: true })
       velocityX = velocityY = 0
       if (event.key === 'Home') {
-        targetX = 48 / 512 * tileWidth; targetY = 120 / 410 * tileHeight
+        const start = initialPosition()
+        targetX = start.x * tileWidth; targetY = start.y * tileHeight
       } else {
         targetX += steps[event.key][0]; targetY += steps[event.key][1]
       }

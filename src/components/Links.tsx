@@ -15,8 +15,8 @@ export function OptionalLink({ href, children, className = '', download }: {
   ) : <span className={className}>{children}</span>
 }
 
-export function ResumeLink({ className = '' }: { className?: string }) {
-  return <OptionalLink href={profile.resume} download className={`resume-link resume-download ${className}`}>Резюме ↓</OptionalLink>
+export function ResumeLink({ className = '', icon = '↓' }: { className?: string; icon?: ReactNode }) {
+  return <OptionalLink href={profile.resume} download className={`resume-link resume-download ${className}`}>Резюме {icon}</OptionalLink>
 }
 
 export function PageHeader({ backTo = '/#work' }: { backTo?: string }) {
