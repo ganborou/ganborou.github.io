@@ -5,6 +5,8 @@ body.has-infinite-canvas { overflow: hidden; overscroll-behavior: none; }
 .infinite-canvas { position: fixed; inset: 0; overflow: hidden; background: #bcbdc6; touch-action: pinch-zoom; overscroll-behavior: none; cursor: grab; user-select: none; -webkit-user-select: none; }
 .canvas-card { position: absolute; top: 0; left: 0; width: var(--tile-width); height: var(--tile-height); padding: 0; margin: 0; border: 0; background: #bcbdc6; overflow: hidden; text-align: left; text-decoration: none; color: #fff; cursor: pointer; contain: layout style; will-change: transform; container-type: inline-size; }
 .canvas-card > img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+/* Fill this tile with the release artwork, cropping the presentation mat and number. */
+.canvas-card[data-preview="preview-party-addition-13"] > img { transform: scale(1.7) translateY(-3.66%); }
 .canvas-card-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; background: #000; opacity: 0; pointer-events: none; }
 .canvas-card-video[data-playing="true"] { opacity: 1; }
 .canvas-card-overlay { display: flex; position: absolute; inset: 0; flex-direction: column; align-items: flex-start; padding: 5.87cqw; background: rgb(28 36 48 / .4); opacity: 0; transition: opacity .2s ease; pointer-events: none; }

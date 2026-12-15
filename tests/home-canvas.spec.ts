@@ -8,6 +8,26 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator('.canvas-card')).toHaveCount(36)
 })
 
+test('animated covers and Volna covers stay separated across canvas seams', async ({ page }) => {
+  const cards = await page.locator('.canvas-card').evaluateAll(nodes => nodes.map(node => ({
+    id: node.getAttribute('data-preview'),
+    animated: !!node.querySelector('video, .canvas-card-vimeo'),
+    volna: node.getAttribute('href') === '/projects/volna',
+  })))
+  expect(new Set(cards.map(card => card.id)).size).toBe(36)
+  const columns = 4, rows = cards.length / columns
+  cards.forEach((card, i) => {
+    cards.slice(0, i).forEach((other, j) => {
+      const rowGap = Math.abs(Math.floor(i / columns) - Math.floor(j / columns))
+      const columnGap = Math.abs(i % columns - j % columns)
+      const dy = Math.min(rowGap, rows - rowGap)
+      const dx = Math.min(columnGap, columns - columnGap)
+      if (card.animated && other.animated) expect(dx + dy, `${card.id} / ${other.id}`).toBeGreaterThan(1)
+      if (card.volna && other.volna) expect(Math.max(dx, dy), `${card.id} / ${other.id}`).toBeGreaterThan(1)
+    })
+  })
+})
+
 test('desktop composition, all covers, destinations and editorial previews', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Лаврова Аня')
   const sidebar = await page.locator('.profile-sidebar').boundingBox()

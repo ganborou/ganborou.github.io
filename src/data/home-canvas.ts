@@ -99,14 +99,16 @@ export type CanvasPreview = (typeof canvasPreviews)[number]
 // Lead with websites, special projects and posters. Editorials sit in rows
 // 5–7, away from the opening viewport and the immediate vertical wrap seam.
 // The fourth column completes each row outside the initial viewport.
+// Video covers never share an edge, including across both wrap seams.
+// All three Volna covers are separated, including diagonal neighbours.
 export const canvasArrangement = [
   1, 17, 8, 2,
-  5, 6, 7, 9,
+  35, 6, 7, 9,
   27, 15, 18, 10,
   13, 14, 4, 12,
-  25, 24, 20, 0,
-  22, 16, 11, 21,
-  23, 26, 28, 19,
+  25, 22, 20, 0,
+  24, 16, 32, 21,
+  23, 34, 28, 19,
   3, 30, 29, 31,
-  33, 34, 35, 32,
+  33, 26, 5, 11,
 ]
