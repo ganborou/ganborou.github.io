@@ -39,8 +39,8 @@ jobs:
       - name: Build application
         run: npm run build
 
-    - name: Prepare GitHub Pages
-      run: touch dist/.nojekyll
+      - name: Prepare GitHub Pages
+        run: touch dist/.nojekyll
 
       - name: Configure Pages
         uses: actions/configure-pages@v6
