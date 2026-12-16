@@ -1,4 +1,5 @@
 import { projectTitles } from './project-titles'
+import canvasImages from './canvas-images.generated.json'
 
 export interface CanvasProject {
   id: string
@@ -58,6 +59,7 @@ const projectIds = [
 
 export const canvasPreviews = projectIds.map((projectId, index) => ({
   id: `preview-${String(index + 1).padStart(2, '0')}`,
+  placeholder: '',
   project: canvasProjects.find(project => project.id === projectId)!,
   video: projectId === 'animatics'
     ? `/media/home-canvas/animatics-case-${index === 0 ? '4' : '5'}.mp4`
@@ -93,6 +95,13 @@ canvasPreviews.push({
   src: '/media/home-canvas/volna-alternate-poster.webp',
   srcSet: '/media/home-canvas/volna-alternate-poster.webp 1160w',
 })
+
+// Small responsive covers and inline placeholders are shared by the canvas and catalog.
+const optimizedImages: Record<string, { src: string; srcSet: string; placeholder: string }> = canvasImages
+for (const preview of canvasPreviews) {
+  Object.assign(preview, optimizedImages[preview.id])
+  if (preview.video) preview.video = preview.video.replace('/home-canvas/', '/home-canvas/optimized/')
+}
 
 export type CanvasPreview = (typeof canvasPreviews)[number]
 

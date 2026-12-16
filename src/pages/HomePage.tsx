@@ -10,7 +10,7 @@ export function HomePage() {
     <InfiniteCanvas onPreview={setView} />
     <ProfileSidebar />
     <div className="canvas-toolbar">
-      <span className="canvas-hint" aria-hidden="true">Двигайтесь в любом направлении ↔ ↕</span>
+      <span className="canvas-hint" aria-hidden="true"><span>Двигайтесь в любом направлении</span><span>↔ ↕</span></span>
       <span className="canvas-mobile-hint" aria-hidden="true"><img src="/media/home-canvas/mobile/move-horizontal.svg" alt="" /><img src="/media/home-canvas/mobile/move-vertical.svg" alt="" /></span>
       <button type="button" className="canvas-catalog-button" onClick={() => setView('catalog')}><span className="canvas-catalog-desktop-label">Все проекты <span aria-hidden="true">↗</span></span><span className="canvas-catalog-mobile-label">Смотреть списком</span></button>
     </div>

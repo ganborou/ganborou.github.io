@@ -20,7 +20,7 @@ export function ProfileSidebar() {
         <div id="profile-bio" className="profile-bio">
           <div className="profile-bio-content">
             <p><span className="profile-desktop-copy">{keepShortWords('Арт-директор, ведущий дизайнер. Работала в знаковых дизайн-студиях (Sulliwan, Charmer, Tuman) и в коллаборациях с бигтехом —')}<br />{keepShortWords('Яндекс, Сбер, Авито, а также частными клиентами и бизнесами.')}</span><span className="profile-mobile-copy">Арт-директор, ведущий дизайнер. Работала в&nbsp;знаковых дизайн-студиях (Sulliwan, Charmer, Tuman) и&nbsp;в&nbsp;коллаборациях с&nbsp;бигтехом&nbsp;— Яндекс, Сбер, Авито, а&nbsp;также&nbsp;частными клиентами и&nbsp;бизнесами.</span></p>
-            <p>{keepShortWords('Запускала крупные всероссийские спецпроекты и оформляла локальные мероприятия.')}</p>
+            <p>{keepShortWords('Запустила 3 всероссийских спецпроекта и визуально сопровождала более 5 локальных мероприятий.')}</p>
           </div>
         </div>
         <div className="profile-details">

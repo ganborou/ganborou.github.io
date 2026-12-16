@@ -9,7 +9,7 @@ export const categories: Category[] = [
     description: ['Спецпроекты в коллаборации с бигтех-корпорациями. Участвовала в проектах подобного типа в разных ролях: начиная со сборщика адаптивов и аниматиков, до роли арт-директора с созданием визуальной концепции и курирования работы других исполнителей.'],
     projects: [
       { slug: 'cultural-marathon', title: projectTitles['cultural-marathon'], image: media + 'special-marathon.png', available: true },
-      { slug: 'digital-lesson', title: projectTitles['digital-lesson'], image: media + 'special-lesson.png', available: true },
+      { slug: 'digital-lesson', title: projectTitles['digital-lesson'], image: '/media/home-canvas/optimized/preview-06-960.webp', available: true },
     ],
   },
   {

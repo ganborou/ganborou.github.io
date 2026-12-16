@@ -10,21 +10,54 @@ const COLUMNS = 4
 const ROWS = canvasArrangement.length / COLUMNS
 const modulo = (value: number, period: number) => ((value % period) + period) % period
 
-function stopPreview(card: HTMLElement) {
+const previewTimers = new WeakMap<HTMLVideoElement, number>()
+const previewFrames = new WeakMap<HTMLVideoElement, number>()
+
+function stopPreview(card: HTMLElement, force = false) {
   const video = card.querySelector('video')
-  if (!video) return
-  if (video.dataset.autoplay === 'true' && card.style.visibility !== 'hidden') return
+  if (!video || (!force && video.dataset.autoplay === 'true' && card.style.visibility === 'visible')) return
+  clearTimeout(previewTimers.get(video))
+  previewTimers.delete(video)
+  const callback = previewFrames.get(video)
+  if (callback !== undefined) video.cancelVideoFrameCallback(callback)
+  previewFrames.delete(video)
   delete video.dataset.playing
-  video.pause()
-  if (video.readyState > 0) video.currentTime = 0
+  // Retain the playback position; repeated seeks while dragging forced costly decodes.
+  if (!video.paused) video.pause()
 }
 
 function playPreview(card: HTMLElement) {
   const video = card.querySelector('video')
-  if (!video || (video.dataset.autoplay !== 'true' && card.closest('[data-dragging="true"]'))) return
-  if (!video.getAttribute('src')) video.src = video.dataset.src!
-  video.muted = true
-  void video.play().catch(() => { delete video.dataset.playing })
+  if (!video || card.style.visibility !== 'visible' || document.hidden || video.dataset.failed ||
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
+    card.querySelector('img')?.dataset.loaded !== 'true' ||
+    (video.dataset.autoplay !== 'true' && card.closest('[data-dragging="true"]')) ||
+    !video.paused || previewTimers.has(video)) return
+  // A tile passing through the viewport should not start another download/decoder.
+  previewTimers.set(video, window.setTimeout(() => {
+    previewTimers.delete(video)
+    if (card.style.visibility !== 'visible' || document.hidden) return
+    if (!video.getAttribute('src')) video.src = video.dataset.src!
+    video.muted = true
+    void video.play().catch(() => { delete video.dataset.playing })
+  }, 160))
+}
+
+function revealPreview(video: HTMLVideoElement) {
+  const card = video.parentElement!
+  const reveal = () => {
+    previewFrames.delete(video)
+    if (card.style.visibility === 'visible' && !video.paused && video.readyState >= 2) video.dataset.playing = 'true'
+  }
+  if (card.style.visibility !== 'visible' || document.hidden) { stopPreview(card, true); return }
+  // "playing" can fire before the first frame is presented, especially on Safari.
+  const previous = previewFrames.get(video)
+  if (previous !== undefined) video.cancelVideoFrameCallback(previous)
+  if (typeof video.requestVideoFrameCallback === 'function') {
+    previewFrames.set(video, video.requestVideoFrameCallback(reveal))
+  } else {
+    requestAnimationFrame(() => requestAnimationFrame(reveal))
+  }
 }
 
 export function InfiniteCanvas({ onPreview }: { onPreview: (preview: CanvasPreview) => void }) {
@@ -34,6 +67,7 @@ export function InfiniteCanvas({ onPreview }: { onPreview: (preview: CanvasPrevi
   useLayoutEffect(() => {
     const root = surface.current!
     const tiles = Array.from(root.querySelectorAll<HTMLElement>('.canvas-card'))
+    const records = tiles.map(tile => ({ tile, img: tile.querySelector('img')!, video: tile.querySelector('video'), visible: false, nearby: false }))
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
     let width = 0, height = 0, tileWidth = 0, tileHeight = 0
     let x = 0, y = 0, targetX = 0, targetY = 0
@@ -59,31 +93,40 @@ export function InfiniteCanvas({ onPreview }: { onPreview: (preview: CanvasPrevi
     function draw() {
       // One DOM node per cover. Wrapping coordinates recycles nodes without
       // cloning links or growing the page as the visitor explores it.
-      tiles.forEach((tile, index) => {
+      const dpr = window.devicePixelRatio || 1
+      const snap = (value: number) => Math.round(value * dpr) / dpr
+      records.forEach((record, index) => {
+        const { tile, img, video } = record
         const left = modulo((index % COLUMNS) * tileWidth - x + tileWidth, COLUMNS * tileWidth) - tileWidth
         const top = modulo(Math.floor(index / COLUMNS) * tileHeight - y + tileHeight, ROWS * tileHeight) - tileHeight
-        // Snap shared edges to physical pixels, including at fractional DPR.
-        const dpr = window.devicePixelRatio || 1
-        const snap = (value: number) => Math.round(value * dpr) / dpr
-        tile.style.width = `${snap(left + tileWidth) - snap(left)}px`
-        tile.style.height = `${snap(top + tileHeight) - snap(top)}px`
+        const w = `${snap(left + tileWidth) - snap(left)}px`
+        const h = `${snap(top + tileHeight) - snap(top)}px`
+        if (tile.style.width !== w) tile.style.width = w
+        if (tile.style.height !== h) tile.style.height = h
         tile.style.transform = `translate3d(${snap(left)}px, ${snap(top)}px, 0)`
         const visible = left < width && left + tileWidth > 0 && top < height && top + tileHeight > 0
-        const wasVisible = tile.style.visibility === 'visible'
-        tile.style.visibility = visible ? 'visible' : 'hidden'
-        tile.tabIndex = visible ? 0 : -1
-        if (!visible) stopPreview(tile)
-        else if (!wasVisible && tile.querySelector('video[data-autoplay="true"]')) playPreview(tile)
-        const nearby = left < width + tileWidth && left + tileWidth > -tileWidth && top < height + tileHeight && top + tileHeight > -tileHeight
-        const img = tile.querySelector('img')!
-        if (nearby) {
-          img.sizes = `${Math.ceil(tileWidth)}px`
+        const changed = visible !== record.visible || !tile.style.visibility
+        record.visible = visible
+        if (changed) {
+          tile.style.visibility = visible ? 'visible' : 'hidden'
+          tile.tabIndex = visible ? 0 : -1
+          if (!visible) stopPreview(tile, true)
+          else if (video?.dataset.autoplay === 'true') playPreview(tile)
         }
-        if (nearby && !img.getAttribute('src')) {
+        record.nearby = left < width + tileWidth * .5 && left + tileWidth > -tileWidth * .5 && top < height + tileHeight * .5 && top + tileHeight > -tileHeight * .5
+        const sizes = `${Math.ceil(tileWidth)}px`
+        if (record.nearby && img.sizes !== sizes) img.sizes = sizes
+      })
+      // Queue the visible posters before any surrounding tiles or video requests.
+      for (const visiblePass of [true, false]) {
+        for (const { img, visible, nearby } of records) {
+          if (visible !== visiblePass || !nearby || img.dataset.requested) continue
+          img.dataset.requested = 'true'
+          img.fetchPriority = visible ? 'high' : 'low'
           img.srcset = img.dataset.srcset!
           img.src = img.dataset.src!
         }
-      })
+      }
     }
 
     function animate(time: number) {
@@ -165,7 +208,7 @@ export function InfiniteCanvas({ onPreview }: { onPreview: (preview: CanvasPrevi
         root.setPointerCapture(event.pointerId)
         root.focus({ preventScroll: true })
         root.dataset.dragging = 'true'
-        tiles.forEach(stopPreview)
+        tiles.forEach(tile => stopPreview(tile))
         dragged.current = true
       }
       const dx = pointer.x - event.clientX, dy = pointer.y - event.clientY
@@ -207,6 +250,14 @@ export function InfiniteCanvas({ onPreview }: { onPreview: (preview: CanvasPrevi
       schedule()
     }
 
+    function syncPlayback() {
+      tiles.forEach(tile => {
+        if (document.hidden || reducedMotion.matches) stopPreview(tile, true)
+        else if (tile.querySelector('video[data-autoplay="true"]')) playPreview(tile)
+      })
+    }
+    document.addEventListener('visibilitychange', syncPlayback)
+    reducedMotion.addEventListener('change', syncPlayback)
     const observer = new ResizeObserver(resize)
     observer.observe(root)
     document.body.classList.add('has-infinite-canvas')
@@ -223,6 +274,9 @@ export function InfiniteCanvas({ onPreview }: { onPreview: (preview: CanvasPrevi
       cancelAnimationFrame(frame)
       clearTimeout(saveTimer)
       observer.disconnect()
+      document.removeEventListener('visibilitychange', syncPlayback)
+      reducedMotion.removeEventListener('change', syncPlayback)
+      tiles.forEach(tile => stopPreview(tile, true))
       document.body.classList.remove('has-infinite-canvas')
       root.removeEventListener('wheel', wheel)
       root.removeEventListener('pointerdown', down)
@@ -247,20 +301,22 @@ export function InfiniteCanvas({ onPreview }: { onPreview: (preview: CanvasPrevi
       const preview = canvasPreviews[index]
       const { project } = preview
       const contents = <>
-        <img data-src={preview.src} data-srcset={preview.srcSet} width={692} height={555} alt="" draggable={false} decoding="async" style={preview.videoFit === 'contain' ? { objectFit: 'contain', background: '#000000' } : undefined} />
+        <img data-src={preview.src} data-srcset={preview.srcSet} width={692} height={555} alt="" draggable={false} decoding="async" onLoad={event => {
+          const img = event.currentTarget
+          if (img.currentSrc.startsWith('data:')) return
+          img.dataset.loaded = 'true'
+          if (preview.autoplay) playPreview(img.parentElement!)
+        }} style={preview.videoFit === 'contain' ? { objectFit: 'contain', background: '#000000' } : undefined} />
         {preview.video && <video
           className="canvas-card-video" data-src={preview.video}
           style={{ objectFit: preview.videoFit }}
           data-autoplay={preview.autoplay ? 'true' : undefined}
           muted loop playsInline preload="none" aria-hidden="true" tabIndex={-1}
-          onPlaying={event => {
-            const video = event.currentTarget
-            const card = video.parentElement!
-            if (card.style.visibility === 'hidden' || (!preview.autoplay && (card.closest('[data-dragging="true"]') || !(card.matches(':hover') || card.matches(':focus-visible'))))) {
-              stopPreview(card)
-              return
-            }
-            video.dataset.playing = 'true'
+          onPlaying={event => revealPreview(event.currentTarget)}
+          onWaiting={event => { delete event.currentTarget.dataset.playing }}
+          onError={event => {
+            delete event.currentTarget.dataset.playing
+            event.currentTarget.dataset.failed = 'true'
           }}
         />}
         {preview.vimeo && <div className="canvas-card-vimeo" aria-hidden="true">
@@ -274,6 +330,7 @@ export function InfiniteCanvas({ onPreview }: { onPreview: (preview: CanvasPrevi
       </>
       const props = {
         className: 'canvas-card', 'aria-label': project.title, 'data-preview': preview.id,
+        style: { backgroundImage: `url("${preview.placeholder}")`, backgroundSize: preview.videoFit === 'contain' ? 'contain' : 'cover', backgroundColor: preview.videoFit === 'contain' ? '#000' : undefined },
         onPointerEnter: (event: React.PointerEvent<HTMLElement>) => { if (event.pointerType === 'mouse') playPreview(event.currentTarget) },
         onPointerLeave: (event: React.PointerEvent<HTMLElement>) => stopPreview(event.currentTarget),
         onFocus: (event: React.FocusEvent<HTMLElement>) => playPreview(event.currentTarget),
